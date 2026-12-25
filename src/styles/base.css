@@ -41,3 +41,13 @@ h3, .lbl {
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
 /* selection picks up the accent */
 ::selection { background: color-mix(in srgb, var(--mark) 26%, transparent); color: var(--ink); }
+
+/* the keyboard route past the masthead into the document */
+.skip {
+  position: absolute; left: 0.75rem; top: -3rem; z-index: 300;
+  font-family: var(--f-ui); font-size: 0.8125rem; letter-spacing: 0.14em;
+  text-transform: uppercase; text-decoration: none;
+  background: var(--mark); color: var(--sheet);
+  padding: 0.7rem 1.1rem; transition: top .2s ease-out;
+}
+.skip:focus { top: 0.75rem; }
