@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════════════════════════
+   TOKENS
+   light ground = drafting vellum · ink = deep olive-black
+   mark = drafting-pen blue · brass = instrument brass (figures only)
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --paper:      #F3EFF1;
+  --paper-2:    #EAE3E8;
+  --sheet:      #FBF8FA;
+  --well:       #E4DBE1;
+  --ink:        #1E1018;
+  --ink-2:      #5A4551;
+  --ink-3:      #8B7783;
+  --rule:       #D7CAD2;
+  --rule-soft:  #E5DBE1;
+  --grid:       #E9E0E6;
+
+  --mark:       #7A2250;
+  --mark-2:     #9A3468;
+  --mark-soft:  #F5E4EC;
+  --brass:      #9D752B;
+  --brass-soft: #F4EAD2;
+  --live:       #3B7458;
+  --pending:    #8A6708;
+  --pending-bg: #F3E9C9;
+
+  /* high-contrast didone against engineering mono — the whole idea */
+  --f-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --f-body:    "Newsreader", Georgia, "Times New Roman", serif;
+  --f-ui:      "Jost", "Futura", "Century Gothic", sans-serif;
+  --f-data:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --curtain:    #F3EFF1;
+  --gut: clamp(1.15rem, 4vw, 4rem);
+  --measure: 60ch;
+}
+/* inverted panels — the rhythm device. Dark slab on a light page. */
+.invert {
+  --paper:      #1B0F16;
+  --paper-2:    #261720;
+  --sheet:      #140A10;
+  --well:       #2B1A24;
+  --ink:        #F7EFF3;
+  --ink-2:      #C5B2BD;
+  --ink-3:      #96828E;
+  --rule:       #3F2B37;
+  --rule-soft:  #2D1E28;
+  --grid:       #271922;
+
+  --mark:       #EAA5C0;
+  --mark-2:     #F3BBD1;
+  --mark-soft:  #3A1428;
+  --brass:      #E6C27A;
+  --brass-soft: #33270F;
+  --live:       #7CC79C;
+  --pending:    #E0C470;
+  --pending-bg: #322914;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --curtain:    #1B0F16;
+    --paper:      #1B0F16;
+    --paper-2:    #261720;
+    --sheet:      #140A10;
+    --well:       #2B1A24;
+    --ink:        #F7EFF3;
+    --ink-2:      #C5B2BD;
+    --ink-3:      #96828E;
+    --rule:       #3F2B37;
+    --rule-soft:  #2D1E28;
+    --grid:       #271922;
+    --mark:       #EAA5C0;
+    --mark-2:     #F3BBD1;
+    --mark-soft:  #3A1428;
+    --brass:      #E6C27A;
+    --brass-soft: #33270F;
+    --live:       #7CC79C;
+    --pending:    #E0C470;
+    --pending-bg: #322914;
+  }
+  /* in dark mode the inverted slabs become the light ones — rhythm survives */
+  :root:not([data-theme="light"]) .invert {
+    --paper:      #F3EFF1;
+    --paper-2:    #EAE3E8;
+    --sheet:      #FBF8FA;
+    --well:       #E4DBE1;
+    --ink:        #1E1018;
+    --ink-2:      #5A4551;
+    --ink-3:      #8B7783;
+    --rule:       #D7CAD2;
+    --rule-soft:  #E5DBE1;
+    --grid:       #E9E0E6;
+    --mark:       #7A2250;
+    --mark-2:     #9A3468;
+    --mark-soft:  #F5E4EC;
+    --brass:      #9D752B;
+    --brass-soft: #F4EAD2;
+    --live:       #3B7458;
+    --pending:    #8A6708;
+    --pending-bg: #F3E9C9;
+  }
+}
+:root[data-theme="dark"] {
+  --curtain:    #1B0F16;
+  --paper:      #1B0F16;
+  --paper-2:    #261720;
+  --sheet:      #140A10;
+  --well:       #2B1A24;
+  --ink:        #F7EFF3;
+  --ink-2:      #C5B2BD;
+  --ink-3:      #96828E;
+  --rule:       #3F2B37;
+  --rule-soft:  #2D1E28;
+  --grid:       #271922;
+  --mark:       #EAA5C0;
+  --mark-2:     #F3BBD1;
+  --mark-soft:  #3A1428;
+  --brass:      #E6C27A;
+  --brass-soft: #33270F;
+  --live:       #7CC79C;
+  --pending:    #E0C470;
+  --pending-bg: #322914;
+}
+:root[data-theme="dark"] .invert {
+  --paper:      #F3EFF1;
+  --paper-2:    #EAE3E8;
+  --sheet:      #FBF8FA;
+  --well:       #E4DBE1;
+  --ink:        #1E1018;
+  --ink-2:      #5A4551;
+  --ink-3:      #8B7783;
+  --rule:       #D7CAD2;
+  --rule-soft:  #E5DBE1;
+  --grid:       #E9E0E6;
+  --mark:       #7A2250;
+  --mark-2:     #9A3468;
+  --mark-soft:  #F5E4EC;
+  --brass:      #9D752B;
+  --brass-soft: #F4EAD2;
+  --live:       #3B7458;
+  --pending:    #8A6708;
+  --pending-bg: #F3E9C9;
+}
+/* ══════════════════════════════════════════════════════════════
+   MOTION, SECOND PASS
+   ══════════════════════════════════════════════════════════════ */
+/* 1 — the dark slabs are unveiled: a sheet of paper lifts off them */
+.invert { isolation: isolate; }
