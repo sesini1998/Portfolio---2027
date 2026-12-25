@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navodya Fernando &mdash; Software Engineer, Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,600;1,6..96,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/motion.css">
+<link rel="stylesheet" href="styles/print.css" media="print">
+<script src="scripts/main.js" defer></script>
+</head>
+<body>
+<style>
+/* ── components added for the full content build ──────────────────── */
+
+.expertise { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: 1fr; }
+@media (min-width: 680px)  { .expertise { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .expertise { grid-template-columns: repeat(3, 1fr); } }
+.xp { background: var(--paper); padding: 1.6rem 1.5rem 1.75rem; transition: background .25s; }
+.xp:hover { background: var(--sheet); }
+.xp h4 {
+  font-family: var(--f-display); font-weight: 500; font-size: 1.3rem;
+  letter-spacing: -0.004em; margin: 0 0 0.3rem; color: var(--ink);
+}
+.xp .xp-no { font-family: var(--f-data); font-size: 0.625rem; letter-spacing: 0.18em; color: var(--mark); display: block; margin-bottom: 0.7rem; }
+.xp ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.xp li {
+  font-family: var(--f-ui); font-size: 0.875rem; font-weight: 300;
+  color: var(--ink-2); padding-left: 1rem; position: relative; line-height: 1.5;
+}
+.xp li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 1px; background: var(--mark); }
+
+.skillgrid { display: grid; gap: 2rem 3rem; grid-template-columns: 1fr; }
+@media (min-width: 720px)  { .skillgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .skillgrid { grid-template-columns: repeat(4, 1fr); } }
+
+.bullets { list-style: none; margin: 1rem 0 1.25rem; padding: 0; display: grid; gap: 0.6rem; max-width: 62ch; }
+.bullets li { position: relative; padding-left: 1.3rem; font-size: 1rem; color: var(--ink-2); line-height: 1.65; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--mark); }
+
+.writing { width: 100%; border-collapse: collapse; }
+.writing th {
+  text-align: left; font-family: var(--f-ui); font-size: 0.6875rem; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3);
+  padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule);
+}
+.writing th:last-child, .writing td:last-child { text-align: right; }
+.writing td { padding: 1.1rem 0.75rem 1.1rem 0; border-bottom: 1px solid var(--rule-soft); vertical-align: baseline; transition: background .2s; }
+.writing tbody tr:hover td { background: var(--sheet); }
+.writing .no { font-family: var(--f-data); font-size: 0.75rem; color: var(--brass); width: 3.5rem; }
+.writing .ttl { font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; letter-spacing: -0.004em; }
+.writing .ttl span { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.9375rem; color: var(--ink-2); margin-top: 0.22rem; max-width: 62ch; }
+.writing .dt { font-family: var(--f-data); font-size: 0.75rem; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.contactgrid { display: grid; gap: 2.5rem 3.5rem; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .contactgrid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+.cfield { display: grid; gap: 0.45rem; margin-bottom: 1.1rem; }
+.cfield label { font-family: var(--f-ui); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.cfield input, .cfield textarea {
+  font-family: var(--f-body); font-size: 1rem; color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule);
+  padding: 0.75rem 0.9rem; width: 100%; border-radius: 0;
+}
+.cfield input:focus, .cfield textarea:focus { outline: 2px solid var(--mark); outline-offset: 1px; border-color: var(--mark); }
+.cfield textarea { min-height: 7.5rem; resize: vertical; }
+
+.detail { display: grid; gap: 1.4rem; }
+.detail .row { display: grid; gap: 0.25rem; }
+.detail .row .k { font-family: var(--f-ui); font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.detail .row .v { font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; }
+.detail .row .v a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.detail .row .v a:hover, .detail .row .v a:focus-visible { color: var(--mark); border-bottom-color: var(--mark); }
+
+.statrow { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 2.25rem 0 0; }
+.statrow div { display: grid; gap: 0.3rem; }
+.statrow .n { font-family: var(--f-display); font-weight: 500; font-size: clamp(2.25rem, 1.5rem + 2vw, 3.25rem); line-height: 0.9; color: var(--mark); font-variant-numeric: tabular-nums; }
+.statrow .l { font-family: var(--f-ui); font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+
+.sourced { font-family: var(--f-data); font-size: 0.625rem; letter-spacing: 0.14em; color: var(--ink-3); }
+</style>
+
+<div class="cover" id="cover" aria-hidden="true">
+  <div class="mono">NF<i>.</i></div>
+  <div class="rule"></div>
+  <div class="cap">Portfolio &middot; Rev F &middot; Dubai</div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ticks" id="ticks" aria-hidden="true"></div>
+
+<div class="rail" id="rail" aria-hidden="true">
+  <span class="sheetnow" id="sheetnow">01</span>
+  <span class="vtext">DOC NF&middot;PORTFOLIO&nbsp;&nbsp;/&nbsp;&nbsp;<b>REV F</b>&nbsp;&nbsp;/&nbsp;&nbsp;CONTROLLED COPY&nbsp;&nbsp;/&nbsp;&nbsp;ISSUED DEC 2026</span>
+  <span class="cross">+</span>
+</div>
+
+<div class="sheet">
+
+  <header class="masthead" id="masthead">
+    <div class="wordmark">Navodya Fernando<i>.</i> <em>Rev&nbsp;F</em></div>
+    <nav aria-label="Sections">
+      <a href="#register">Contents</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#work">Work</a>
+      <a href="#record">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#index">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ═══ 00 — REGISTER ═══ -->
+  <section id="register" class="plain" aria-labelledby="t0">
+    <div class="watermark" aria-hidden="true">00</div>
+    <p class="sheetno"><b>Sheet 00</b> &mdash; Register</p>
+    <h2 class="small rise" id="t0">Contents</h2>
+
+    <table class="register rise">
+      <tbody>
+        <tr><td class="no">Sheet 01</td><td class="ti"><a href="#top">Title block</a></td><td class="ct">Who I am, and the stack</td></tr>
+        <tr><td class="no">Sheet 02</td><td class="ti"><a href="#expertise">Expertise</a></td><td class="ct">Six areas</td></tr>
+        <tr><td class="no">Sheet 03</td><td class="ti"><a href="#work">DocuTrack</a></td><td class="ct">Controlled documentation</td></tr>
+        <tr><td class="no">Sheet 04</td><td class="ti"><a href="#lms">UUDS Learning</a></td><td class="ct">Aviation LMS &middot; product owner</td></tr>
+        <tr><td class="no">Sheet 05</td><td class="ti"><a href="#spell">SPELL</a></td><td class="ct">Multi-tenant HCM</td></tr>
+        <tr><td class="no">Sheet 06</td><td class="ti"><a href="#firefox">FireFox Plus</a></td><td class="ct">Freight forwarding &middot; 40%</td></tr>
+        <tr><td class="no">Sheet 07</td><td class="ti"><a href="#record">Experience</a></td><td class="ct">Five years, two countries</td></tr>
+        <tr><td class="no">Sheet 08</td><td class="ti"><a href="#skills">Skills</a></td><td class="ct">Twenty-six, grouped</td></tr>
+        <tr><td class="no">Sheet 09</td><td class="ti"><a href="#index">Projects</a></td><td class="ct">Ten more</td></tr>
+        <tr><td class="no">Sheet 10</td><td class="ti"><a href="#writing">Articles</a></td><td class="ct">Six on Medium</td></tr>
+        <tr><td class="no">Sheet 11</td><td class="ti"><a href="#contact">Contact</a></td><td class="ct">Dubai &middot; available</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ 01 — TITLE BLOCK ═══ -->
+  <section id="top" aria-labelledby="t1">
+    <div class="watermark" aria-hidden="true">01</div>
+    <p class="sheetno"><b>Sheet 01</b> &mdash; Title block</p>
+
+    <div class="hero-grid">
+      <div>
+        <h1 id="t1" class="rise">I build enterprise systems that have to <em>pass an audit.</em></h1>
+        <p class="roles rise" id="roles" aria-label="Software Engineer, Backend and platform engineer, Product owner, Enterprise systems">
+          <span class="on">Software Engineer</span>
+          <span>Backend &amp; platform engineer</span>
+          <span>Product owner &mdash; aviation LMS</span>
+          <span>Enterprise systems, Dubai</span>
+        </p>
+        <p class="lede rise">Software Engineer with <strong>5+ years</strong> of experience delivering scalable, enterprise-grade applications across logistics, aviation, HR and SaaS domains. Based in Dubai, UAE.</p>
+
+        <dl class="titleblock rise">
+          <div class="tb-cell"><dt>Discipline</dt><dd>Backend &amp; platform engineering</dd></div>
+          <div class="tb-cell"><dt>Also</dt><dd>Product ownership &mdash; aviation LMS</dd></div>
+          <div class="tb-cell"><dt>Primary stack</dt><dd>.NET Core &middot; NestJS &middot; Django</dd></div>
+          <div class="tb-cell"><dt>Front end</dt><dd>React &middot; Next.js &middot; Angular</dd></div>
+          <div class="tb-cell"><dt>Based</dt><dd>Dubai International City, UAE</dd></div>
+          <div class="tb-cell"><dt>Status</dt><dd><span class="dot pulse"></span>Available for opportunities</dd></div>
+        </dl>
+
+        <div class="statrow rise">
+          <div><span class="n" data-count="5" data-suffix="+">0+</span><span class="l">Years experience</span></div>
+          <div><span class="n" data-count="14" data-suffix="">0</span><span class="l">Projects shipped</span></div>
+          <div><span class="n" data-count="2" data-suffix="">0</span><span class="l">Countries</span></div>
+        </div>
+
+        <div class="cta-row rise">
+          <a class="btn" href="#work">Read the work</a>
+          <a class="btn ghost" href="#contact">Download CV</a>
+        </div>
+      </div>
+
+      <div class="rise">
+        <figure class="elevation dwg" style="margin:0">
+          <figcaption><span>Fig. 1.1 &mdash; Typical stack</span><span>SCALE N.T.S.</span></figcaption>
+          <svg viewBox="0 0 360 310" role="img" aria-label="Elevation drawing of a typical platform: clients at the top, an API and authentication tier below, a worker tier, and a data tier at the base.">
+            <path class="link draw" style="--len:260" d="M14 26 V286"/>
+            <path class="link" d="M10 26 H18 M10 286 H18"/>
+            <text class="t-sub" x="8" y="160" transform="rotate(-90 8 160)" text-anchor="middle">FOUR TIERS</text>
+
+            <rect class="box" x="40" y="26" width="300" height="48"/>
+            <text class="t-box" x="56" y="48">Clients</text>
+            <text class="t-sub" x="56" y="62">WEB &middot; MOBILE &middot; INTERNAL TOOLS</text>
+            <text class="t-sub" x="330" y="48" text-anchor="end">T1</text>
+
+            <path class="link-mark draw" style="--len:24" d="M190 74 V96"/>
+
+            <rect class="box-mark" x="40" y="96" width="300" height="56"/>
+            <text class="t-box" x="56" y="118">API &amp; access control</text>
+            <text class="t-sub" x="56" y="132">REST &middot; GRAPHQL &middot; OAUTH2 &middot; JWT &middot; RBAC</text>
+            <text class="t-sub" x="56" y="145">.NET CORE &middot; NESTJS &middot; DJANGO REST</text>
+            <text class="t-sub" x="330" y="118" text-anchor="end">T2</text>
+
+            <path class="link-mark draw" style="--len:24" d="M120 152 V174"/>
+            <path class="link-brass dashed draw" style="--len:24" d="M260 152 V174"/>
+
+            <rect class="box" x="40" y="174" width="140" height="48"/>
+            <rect class="box-brass" x="200" y="174" width="140" height="48"/>
+            <text class="t-box" x="56" y="196">Sync path</text>
+            <text class="t-sub" x="56" y="210">READS &middot; WRITES</text>
+            <text class="t-box" x="216" y="196">Workers</text>
+            <text class="t-brass" x="216" y="210">CELERY &middot; REDIS</text>
+
+            <path class="link-mark draw" style="--len:26" d="M120 222 V244"/>
+            <path class="link-brass draw" style="--len:26" d="M260 222 V244"/>
+
+            <rect class="box" x="40" y="244" width="300" height="42"/>
+            <text class="t-box" x="56" y="264">Data</text>
+            <text class="t-sub" x="56" y="277">POSTGRESQL &middot; MYSQL &middot; MONGODB &middot; ELASTICSEARCH</text>
+            <text class="t-sub" x="330" y="264" text-anchor="end">T4</text>
+            <text class="t-sub" x="330" y="196" text-anchor="end">T3</text>
+            <text class="t-sub" x="40" y="18">DRAWN FROM THE STACK LISTED ON NAVODYA.LIVE</text>
+            <path class="link-brass dashed draw" style="--len:290" d="M348 96 V286"/>
+          </svg>
+        </figure>
+
+        <figure class="plate" style="margin:1.25rem 0 0">
+          <figcaption><span>Plate 01 &mdash; Monogram</span><span>DUBAI, UAE</span></figcaption>
+          <div class="plate-frame mark">
+            <div class="mark-inner">
+              <span class="mark-mono">NF<i>.</i></span>
+              <span class="mark-rule"></span>
+              <span class="mark-role">Software Engineer</span>
+            </div>
+            <span class="plate-sweep"></span>
+          </div>
+          <div class="plate-meta">
+            <span>Available for opportunities</span>
+            <span><b>Rev F</b> &middot; Dec 2026</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02 — EXPERTISE ═══ -->
+  <section id="expertise" class="invert" aria-labelledby="t2">
+    <div class="watermark" aria-hidden="true">02</div>
+    <p class="sheetno"><b>Sheet 02</b> &mdash; What I do</p>
+    <h2 class="small rise" id="t2">Expertise</h2>
+    <p class="lede rise" style="margin-bottom:2.25rem">Six areas, as listed on navodya.live.</p>
+
+    <div class="expertise rise">
+      <div class="xp">
+        <span class="xp-no">01</span>
+        <h4>Backend Development</h4>
+        <ul>
+          <li>.NET Core &amp; ASP.NET Web APIs</li>
+          <li>Django REST Framework</li>
+          <li>NestJS &amp; ExpressJS</li>
+          <li>JWT / OAuth2 / RBAC security</li>
+          <li>Microservices architecture</li>
+        </ul>
+      </div>
+      <div class="xp">
+        <span class="xp-no">02</span>
+        <h4>Frontend Development</h4>
+        <ul>
+          <li>React.js &amp; Next.js</li>
+          <li>Angular with NgRx</li>
+          <li>TypeScript &amp; JavaScript</li>
+          <li>Tailwind CSS &amp; Bootstrap</li>
+          <li>Responsive UI/UX design</li>
+        </ul>
+      </div>
+      <div class="xp">
+        <span class="xp-no">03</span>
+        <h4>Cloud &amp; DevOps</h4>
+        <ul>
+          <li>Microsoft Azure deployments</li>
+          <li>AWS (EC2, S3, Lambda)</li>
+          <li>Docker containerization</li>
+          <li>CI/CD pipeline automation</li>
+          <li>Redis caching &amp; Celery</li>
+        </ul>
+      </div>
+      <div class="xp">
+        <span class="xp-no">04</span>
+        <h4>Database Architecture</h4>
+        <ul>
+          <li>PostgreSQL schema design &amp; tuning</li>
+          <li>MySQL &amp; MSSQL</li>
+          <li>MongoDB (NoSQL)</li>
+          <li>Query optimization &amp; indexing</li>
+          <li>Multi-tenant data modeling</li>
+        </ul>
+      </div>
+      <div class="xp">
+        <span class="xp-no">05</span>
+        <h4>Enterprise Systems</h4>
+        <ul>
+          <li>Human Capital Management (HCM)</li>
+          <li>Freight &amp; logistics platforms</li>
+          <li>Travel management systems</li>
+          <li>Aviation-compliant LMS</li>
+          <li>Multi-tenant SaaS platforms</li>
+        </ul>
+      </div>
+      <div class="xp">
+        <span class="xp-no">06</span>
+        <h4>API &amp; Integration</h4>
+        <ul>
+          <li>RESTful API design &amp; development</li>
+          <li>GraphQL APIs</li>
+          <li>Payment gateway integration (Stripe)</li>
+          <li>Elasticsearch integration</li>
+          <li>AI/ML model integration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 03 — CASE STUDY 1 ═══ -->
+  <section id="work" aria-labelledby="c1">
+    <div class="watermark" aria-hidden="true">03</div>
+    <p class="sheetno"><b>Sheet 03</b> &mdash; Selected work, 1 of 4</p>
+
+    <div class="case-head">
+      <div>
+        <h2 id="c1">DocuTrack</h2>
+        <p class="subhead">Document tracking system &middot; UUDS Aero DWC LLC &middot; Jan 2026 &rarr; present</p>
+      </div>
+      <div class="stamp">Controlled<small>ENTERPRISE / DOCUMENT MANAGEMENT</small></div>
+    </div>
+
+    <div class="case-body">
+      <div class="prose">
+        <p class="rise">Centralized document tracking for controlled technical and engineering documentation, with secure approval workflows.</p>
+
+        <p class="pull rise">Submission, review, approval, revision, archival &mdash; the whole lifecycle, logged.</p>
+
+        <p class="rise">Built as a modular NestJS backend on clean architecture, with dynamic Next.js interfaces over it. Granular RBAC, audit logging, file upload validation and version control throughout.</p>
+
+        <figure class="schematic dwg rise">
+          <figcaption>Fig. 3.1 &mdash; Document lifecycle</figcaption>
+          <svg viewBox="0 0 640 120" role="img" aria-label="Document lifecycle: submission, review, approval, revision and archival, with revision looping back to review.">
+            <rect class="box" x="4"   y="34" width="104" height="38"/>
+            <rect class="box" x="134" y="34" width="104" height="38"/>
+            <rect class="box-mark" x="264" y="34" width="104" height="38"/>
+            <rect class="box-brass" x="394" y="34" width="104" height="38"/>
+            <rect class="box" x="524" y="34" width="112" height="38"/>
+
+            <text class="t-box" x="56"  y="58" text-anchor="middle">Submission</text>
+            <text class="t-box" x="186" y="58" text-anchor="middle">Review</text>
+            <text class="t-box" x="316" y="58" text-anchor="middle">Approval</text>
+            <text class="t-box" x="446" y="58" text-anchor="middle">Revision</text>
+            <text class="t-box" x="580" y="58" text-anchor="middle">Archival</text>
+
+            <path class="link draw"      style="--len:30" d="M108 53 H130"/>
+            <path class="link draw"      style="--len:30" d="M238 53 H260"/>
+            <path class="link-mark draw" style="--len:30" d="M368 53 H390"/>
+            <path class="link-brass draw" style="--len:30" d="M498 53 H520"/>
+            <path class="link-brass dashed draw" style="--len:330" d="M446 72 V100 H186 V76"/>
+            <text class="t-brass" x="316" y="112" text-anchor="middle">REVISION RE-ENTERS REVIEW &mdash; VERSION CONTROLLED</text>
+            <text class="t-sub" x="4" y="18">RBAC AND AUDIT LOGGING AT EVERY TRANSITION</text>
+          </svg>
+        </figure>
+      </div>
+
+      <aside>
+        <h3>Stack</h3>
+        <ul class="scope">
+          <li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>JWT</li><li>Linux</li>
+        </ul>
+
+        <h3>Built in</h3>
+        <ul class="scope">
+          <li>Clean architecture</li><li>Granular RBAC</li><li>Audit logging</li><li>Upload validation</li><li>Version control</li>
+        </ul>
+
+        <h3>Outcomes</h3>
+        <table class="revtable">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Documents under control</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Approval turnaround</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Teams onboarded</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Everything above the table is your own copy from navodya.live. The amber cells are the numbers only you have.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 04 — CASE STUDY 2 ═══ -->
+  <section id="lms" class="invert" aria-labelledby="c2">
+    <div class="watermark" aria-hidden="true">04</div>
+    <p class="sheetno"><b>Sheet 04</b> &mdash; Selected work, 2 of 4</p>
+
+    <div class="case-head">
+      <div>
+        <h2 id="c2">UUDS&nbsp;Learning</h2>
+        <p class="subhead">Aviation LMS &middot; Product Owner &middot; Nov 2025 &rarr; present</p>
+      </div>
+      <div class="stamp">Regulated<small>GCAA / EASA / FAA / CAAC</small></div>
+    </div>
+
+    <div class="case-body">
+      <div class="prose">
+        <p class="rise">Led strategy and delivery of a web and mobile LMS for aviation-compliant training and certification management.</p>
+
+        <p class="pull rise">Four regulatory rulebooks, translated into one backlog.</p>
+
+        <p class="rise">I defined the product roadmap, owned the backlog, and turned GCAA, EASA, FAA and CAAC regulatory requirements into structured user stories with clear acceptance criteria. Delivered modules for course management, assessments, certification tracking and analytics dashboards &mdash; then monitored KPIs and drove enhancements for learner engagement and platform performance.</p>
+
+        <figure class="schematic dwg rise">
+          <figcaption>Fig. 4.1 &mdash; Delivered modules</figcaption>
+          <svg viewBox="0 0 640 130" role="img" aria-label="Four delivered LMS modules: course management, assessments, certification tracking and analytics dashboards, sitting on a regulatory requirements base.">
+            <rect class="box" x="4"   y="20" width="150" height="46"/>
+            <rect class="box" x="166" y="20" width="150" height="46"/>
+            <rect class="box-mark" x="328" y="20" width="150" height="46"/>
+            <rect class="box-brass" x="490" y="20" width="146" height="46"/>
+
+            <text class="t-box" x="79"  y="40" text-anchor="middle">Course management</text>
+            <text class="t-box" x="241" y="40" text-anchor="middle">Assessments</text>
+            <text class="t-box" x="403" y="40" text-anchor="middle">Certification tracking</text>
+            <text class="t-box" x="563" y="40" text-anchor="middle">Analytics dashboards</text>
+            <text class="t-sub"   x="79"  y="56" text-anchor="middle">CONTENT &middot; SCHEDULING</text>
+            <text class="t-sub"   x="241" y="56" text-anchor="middle">SCORING &middot; ATTEMPTS</text>
+            <text class="t-sub"   x="403" y="56" text-anchor="middle">VALIDITY &middot; RENEWAL</text>
+            <text class="t-brass" x="563" y="56" text-anchor="middle">KPIS &middot; ENGAGEMENT</text>
+
+            <path class="link draw" style="--len:14" d="M79 66 V80"/>
+            <path class="link draw" style="--len:14" d="M241 66 V80"/>
+            <path class="link-mark draw" style="--len:14" d="M403 66 V80"/>
+            <path class="link-brass draw" style="--len:14" d="M563 66 V80"/>
+            <path class="link-mark draw" style="--len:640" d="M4 80 H636"/>
+            <text class="t-sub" x="320" y="100" text-anchor="middle">REGULATORY REQUIREMENTS &mdash; GCAA &middot; EASA &middot; FAA &middot; CAAC</text>
+            <text class="t-sub" x="320" y="116" text-anchor="middle">TRANSLATED INTO USER STORIES WITH ACCEPTANCE CRITERIA</text>
+          </svg>
+        </figure>
+      </div>
+
+      <aside>
+        <h3>Regulatory scope</h3>
+        <ul class="scope">
+          <li class="reg">GCAA</li><li class="reg">EASA</li><li class="reg">FAA</li><li class="reg">CAAC</li>
+        </ul>
+
+        <h3>Role</h3>
+        <ul class="scope">
+          <li>Agile</li><li>Scrum</li><li>Product roadmap</li><li>Backlog</li><li>Acceptance criteria</li><li>KPI monitoring</li>
+        </ul>
+
+        <h3>Outcomes</h3>
+        <table class="revtable">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Learners on platform</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Courses delivered</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Certifications tracked</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Engagement change</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Four real numbers here would outweigh every other project on the site combined.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 05 — CASE STUDY 3 ═══ -->
+  <section id="spell" aria-labelledby="c3">
+    <div class="watermark" aria-hidden="true">05</div>
+    <p class="sheetno"><b>Sheet 05</b> &mdash; Selected work, 3 of 4</p>
+
+    <div class="case-head">
+      <div>
+        <h2 id="c3">SPELL</h2>
+        <p class="subhead">Human capital platform &middot; UUDS Aero DWC LLC &middot; Sep 2025 &rarr; present</p>
+      </div>
+      <div class="stamp">Multi-tenant<small>ENTERPRISE HR</small></div>
+    </div>
+
+    <div class="case-body">
+      <div class="prose">
+        <p class="rise">A scalable HR management platform supporting employee lifecycle, payroll, attendance and leave management.</p>
+
+        <p class="pull rise">Payroll runs on a date nobody can move.</p>
+
+        <p class="rise">I designed optimized PostgreSQL schemas, implemented JWT/OAuth2 with RBAC, and integrated Celery and Redis for async processing &mdash; so heavy jobs don't sit in the request path. Containerized with Docker and deployed on AWS with CI/CD pipelines. The same platform carries internal automation: employee ID generation and reporting services.</p>
+
+        <figure class="schematic dwg rise">
+          <figcaption>Fig. 5.1 &mdash; Request and job path</figcaption>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Clients call a Django REST API behind OAuth2 and RBAC; synchronous reads go to PostgreSQL while payroll and reporting jobs queue through Redis to Celery workers that write back to PostgreSQL.">
+            <rect class="box" x="4"   y="56" width="86" height="40"/>
+            <rect class="box-mark" x="126" y="56" width="104" height="40"/>
+            <rect class="box" x="126" y="8"  width="104" height="30"/>
+            <rect class="box" x="268" y="8"  width="92" height="34"/>
+            <rect class="box-brass" x="268" y="108" width="92" height="34"/>
+            <rect class="box-brass" x="396" y="108" width="100" height="34"/>
+            <rect class="box-mark" x="516" y="56" width="110" height="40"/>
+
+            <text class="t-box" x="47"  y="80"  text-anchor="middle">Clients</text>
+            <text class="t-sub" x="47"  y="91"  text-anchor="middle">WEB / MOBILE</text>
+            <text class="t-box" x="178" y="74"  text-anchor="middle">Django REST</text>
+            <text class="t-sub" x="178" y="86"  text-anchor="middle">MULTI-TENANT</text>
+            <text class="t-box" x="178" y="27"  text-anchor="middle">OAuth2 / JWT &middot; RBAC</text>
+            <text class="t-box" x="314" y="29"  text-anchor="middle">Reads</text>
+            <text class="t-box" x="314" y="124" text-anchor="middle">Redis</text>
+            <text class="t-brass" x="314" y="136" text-anchor="middle">QUEUE</text>
+            <text class="t-box" x="446" y="124" text-anchor="middle">Celery</text>
+            <text class="t-brass" x="446" y="136" text-anchor="middle">PAYROLL / REPORTS / IDS</text>
+            <text class="t-box" x="571" y="74"  text-anchor="middle">PostgreSQL</text>
+            <text class="t-sub" x="571" y="86"  text-anchor="middle">OPTIMIZED SCHEMAS</text>
+
+            <path class="link draw"       style="--len:40"  d="M90 76 H122"/>
+            <path class="link draw"       style="--len:30"  d="M178 56 V42"/>
+            <path class="link-mark draw"  style="--len:70"  d="M230 70 H250 V25 H264"/>
+            <path class="link-brass draw" style="--len:80"  d="M230 84 H250 V125 H264"/>
+            <path class="link-brass draw" style="--len:40"  d="M360 125 H392"/>
+            <path class="link-mark draw"  style="--len:260" d="M360 25 H440 V46 H571 V52"/>
+            <path class="link-brass draw" style="--len:120" d="M496 125 H571 V100"/>
+            <text class="t-sub"   x="398" y="18"  text-anchor="middle">SYNCHRONOUS</text>
+            <text class="t-brass" x="398" y="158" text-anchor="middle">ASYNCHRONOUS &mdash; CELERY AND REDIS</text>
+          </svg>
+        </figure>
+      </div>
+
+      <aside>
+        <h3>Stack</h3>
+        <ul class="scope">
+          <li>Python</li><li>Django</li><li>DRF</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Docker</li><li>AWS</li>
+        </ul>
+
+        <h3>Also delivered</h3>
+        <ul class="scope">
+          <li>Employee ID generation</li><li>Reporting services</li><li>Compliance alignment</li>
+        </ul>
+
+        <h3>Outcomes</h3>
+        <table class="revtable">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Tenants live</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Employees under management</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Payroll run time</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 06 — CASE STUDY 4 ═══ -->
+  <section id="firefox" class="invert" aria-labelledby="c4">
+    <div class="watermark" aria-hidden="true">06</div>
+    <p class="sheetno"><b>Sheet 06</b> &mdash; Selected work, 4 of 4</p>
+
+    <div class="case-head">
+      <div>
+        <h2 id="c4">FireFox&nbsp;Plus</h2>
+        <p class="subhead">Freight forwarding platform &middot; Hayleys Advantis &middot; Jul 2024 &rarr; Jan 2025</p>
+      </div>
+      <div class="stamp">Shipped<small>LOGISTICS / AZURE</small></div>
+    </div>
+
+    <div class="case-body">
+      <div class="prose">
+        <p class="rise">An enterprise freight forwarding platform with RESTful APIs for shipment booking, tracking, invoicing and user management.</p>
+
+        <p class="rise">Angular front end with NgRx state management, so shipment visibility updated in real time rather than on refresh. Secure JWT-based role authentication across forwarders, agents and clients, integrated payment gateway APIs, and query optimisation for high-concurrency load. Deployed on Azure.</p>
+
+        <p class="pull rise">The one number on this site I didn&rsquo;t have to ask anyone for.</p>
+      </div>
+
+      <aside>
+        <div class="figure-big" data-count="40" data-suffix="%">0%</div>
+        <p class="figure-cap">Improvement in operational efficiency</p>
+
+        <h3 style="margin-top:2.5rem">Stack</h3>
+        <ul class="scope">
+          <li>.NET Core</li><li>C#</li><li>Angular</li><li>NgRx</li><li>MySQL</li><li>Azure</li>
+        </ul>
+
+        <h3>Supporting detail</h3>
+        <table class="revtable">
+          <tbody>
+            <tr><td>Shipment events per day</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Concurrent users at peak</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+            <tr><td>Where the 40% was measured</td><td><span class="tosupply">TO SUPPLY</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">A headline figure invites exactly one follow-up: measured against what? Have the answer ready here.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 07 — EXPERIENCE ═══ -->
+  <section id="record" class="plain" aria-labelledby="t7">
+    <div class="watermark" aria-hidden="true">07</div>
+    <p class="sheetno"><b>Sheet 07</b> &mdash; My journey</p>
+    <h2 class="small rise" id="t7">Experience</h2>
+
+    <figure class="elev rise">
+      <figcaption><span>Fig. 7.1 &mdash; Career elevation, 2021&ndash;2026</span><span>CONTINUOUS &middot; TWO COUNTRIES</span></figcaption>
+      <svg viewBox="0 0 760 250" role="img" aria-label="Timeline of roles from 2021 to 2026: Square Software in Dubai from August 2021 to May 2023; Sri Lanka Telecom from June 2023 to June 2024; Hayleys Advantis from July 2024 to April 2025; UUDS Aero from May 2025 to now, with a concurrent Product Owner role from October 2025. Employment is continuous throughout.">
+        <!-- place track -->
+        <rect class="place" x="243" y="12" width="164" height="3" opacity="0.5"/>
+        <rect class="place" x="413" y="12" width="167" height="3" opacity="0.22"/>
+        <rect class="place" x="588" y="12" width="151" height="3" opacity="0.5"/>
+        <text class="place-t" x="243" y="8">UAE</text>
+        <text class="place-t" x="413" y="8">SRI LANKA</text>
+        <text class="place-t" x="588" y="8">UAE</text>
+
+        <!-- year gridlines -->
+        <line class="gridline" x1="190" y1="26" x2="190" y2="206"/>
+        <line class="gridline" x1="282" y1="26" x2="282" y2="206"/>
+        <line class="gridline" x1="373" y1="26" x2="373" y2="206"/>
+        <line class="gridline" x1="465" y1="26" x2="465" y2="206"/>
+        <line class="gridline" x1="557" y1="26" x2="557" y2="206"/>
+        <line class="gridline" x1="648" y1="26" x2="648" y2="206"/>
+        <line class="gridline" x1="740" y1="26" x2="740" y2="206"/>
+
+        <!-- rows -->
+        <text class="lbl-row" x="0" y="48">Square Software</text>
+        <text class="lbl-sub" x="0" y="60">JUNIOR SOFTWARE ENGINEER</text>
+        <rect class="bar" x="243" y="38" width="164" height="16"><title>Square Software · Junior Software Engineer · Aug 2021 – May 2023 · Dubai, UAE</title></rect>
+
+        <text class="lbl-row" x="0" y="88">Sri Lanka Telecom</text>
+        <text class="lbl-sub" x="0" y="100">INTERN, THEN ASSOCIATE</text>
+        <rect class="bar" x="413" y="78" width="92" height="16"><title>Sri Lanka Telecom · Intern then Associate Software Engineer · Jun 2023 – Jun 2024</title></rect>
+        <line class="seam" x1="459" y1="78" x2="459" y2="94"/>
+
+        <text class="lbl-row" x="0" y="128">Hayleys Advantis</text>
+        <text class="lbl-sub" x="0" y="140">ASSOCIATE SOFTWARE ENGINEER</text>
+        <rect class="bar" x="512" y="118" width="68" height="16"><title>Hayleys Advantis · Associate Software Engineer · Jul 2024 – Apr 2025 · Sri Lanka</title></rect>
+
+        <text class="lbl-row" x="0" y="168">UUDS Aero DWC</text>
+        <text class="lbl-sub" x="0" y="180">SOFTWARE ENGINEER</text>
+        <circle class="live-ring" cx="739" cy="166" r="4"/><circle class="live-dot" cx="739" cy="166" r="2.6"/><rect class="bar-now" x="588" y="158" width="151" height="16"><title>UUDS Aero DWC · Software Engineer · May 2025 – present · Dubai, UAE</title></rect>
+
+        <text class="lbl-sub" x="0" y="202">+ PRODUCT OWNER, CONCURRENT</text>
+        <circle class="live-ring" cx="739" cy="197" r="3.4"/><circle class="live-dot" cx="739" cy="197" r="2.2"/><rect class="bar-now" x="626" y="192" width="113" height="10"><title>UUDS Aero DWC · Product Owner, UUDS Learning · Oct 2025 – present · concurrent</title></rect>
+
+        <!-- axis -->
+        <line class="axis" x1="190" y1="214" x2="740" y2="214"/>
+        <text class="lbl-axis" x="190" y="228">2021</text>
+        <text class="lbl-axis" x="282" y="228">2022</text>
+        <text class="lbl-axis" x="373" y="228">2023</text>
+        <text class="lbl-axis" x="465" y="228">2024</text>
+        <text class="lbl-axis" x="557" y="228">2025</text>
+        <text class="lbl-axis" x="648" y="228">2026</text>
+        <text class="lbl-axis" x="718" y="228">now</text>
+        <text class="lbl-sub" x="190" y="245">NO GAPS. THE TWO UUDS ROLES RUN AT THE SAME TIME.</text>
+      </svg>
+    </figure>
+
+    <div class="rise">
+      <div class="rec-row now">
+        <div class="rec-when">May 2025 &rarr; now</div>
+        <div class="rec-what">Software Engineer
+          <ul class="bullets">
+            <li>Contributing to development of a scalable HCM platform supporting employee lifecycle, payroll, attendance and compliance workflows.</li>
+            <li>Designed system architecture and optimized PostgreSQL schemas for secure, multi-tenant enterprise use.</li>
+            <li>Implemented JWT/OAuth2-based authentication and RBAC to ensure secure HR data access.</li>
+            <li>Developed internal automation modules including employee ID generation and reporting services.</li>
+            <li>Collaborating with business and compliance teams to align technical solutions with aviation regulatory requirements.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>NestJS</li><li>.NET Core</li><li>Django</li><li>PostgreSQL</li><li>AWS</li><li>JWT</li><li>RBAC</li><li>HCM</li>
+          </ul>
+        </div>
+        <div class="rec-where">UUDS Aero DWC LLC<br>Dubai, UAE</div>
+      </div>
+
+      <div class="rec-row now">
+        <div class="rec-when">Oct 2025 &rarr; now</div>
+        <div class="rec-what">Product Owner &mdash; UUDS Learning
+          <ul class="bullets">
+            <li>Defined product roadmap and managed backlog for an aviation-compliant LMS aligned with GCAA, EASA, FAA and CAAC standards.</li>
+            <li>Translated regulatory and operational requirements into structured user stories with clear acceptance criteria.</li>
+            <li>Oversaw LMS modules: course management, assessments, certification tracking and analytics dashboards.</li>
+            <li>Monitored KPIs and drove feature enhancements to improve learner engagement and platform performance.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>Agile</li><li>Scrum</li><li>GCAA</li><li>EASA</li><li>Product</li>
+          </ul>
+        </div>
+        <div class="rec-where">UUDS Aero DWC LLC<br>Dubai, UAE</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">Jul 2024 &rarr; Apr 2025</div>
+        <div class="rec-what">Associate Software Engineer
+          <ul class="bullets">
+            <li>Developed enterprise freight forwarding and travel management systems.</li>
+            <li>Built secure RESTful APIs for shipment booking, tracking, invoicing and user management.</li>
+            <li>Implemented JWT-based role-based authentication and enhanced real-time shipment visibility.</li>
+            <li>Integrated secure payment gateway APIs and optimised high-concurrency database queries.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>.NET Core</li><li>Angular</li><li>Azure</li><li>MySQL</li>
+          </ul>
+        </div>
+        <div class="rec-where">Hayleys Advantis (PVT) Ltd<br>Sri Lanka</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">Dec 2023 &rarr; Jun 2024</div>
+        <div class="rec-what">Associate Software Engineer
+          <ul class="bullets">
+            <li>Developed and maintained enterprise internal systems using .NET Core, Angular and MySQL.</li>
+            <li>Designed RESTful APIs and responsive UI components for operational platforms serving large user bases.</li>
+            <li>Assisted in database optimization and performance tuning initiatives.</li>
+            <li>Integrated machine learning models using TensorFlow for recommendation-based features.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>.NET Core</li><li>Angular</li><li>MySQL</li><li>TensorFlow</li>
+          </ul>
+        </div>
+        <div class="rec-where">Sri Lanka Telecom</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">Jun 2023 &rarr; Dec 2023</div>
+        <div class="rec-what">Software Engineer Intern
+          <ul class="bullets">
+            <li>Developed and maintained enterprise internal systems using .NET Core, Angular and MySQL.</li>
+            <li>Designed RESTful APIs and responsive UI components for operational platforms serving large user bases.</li>
+            <li>Assisted in database optimization and performance tuning initiatives.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>.NET Core</li><li>Angular</li><li>MySQL</li>
+          </ul>
+        </div>
+        <div class="rec-where">Sri Lanka Telecom</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">Aug 2021 &rarr; May 2023</div>
+        <div class="rec-what">Junior Software Engineer
+          <ul class="bullets">
+            <li>Developed full-stack applications using React.js, Next.js and NestJS.</li>
+            <li>Implemented JWT-based authentication and RBAC for secure application access.</li>
+            <li>Built advanced search capabilities using Elasticsearch.</li>
+            <li>Integrated AI-based recommendation features using TensorFlow and PyTorch.</li>
+          </ul>
+          <ul class="scope" style="margin-bottom:0">
+            <li>React</li><li>Next.js</li><li>NestJS</li><li>Elasticsearch</li>
+          </ul>
+        </div>
+        <div class="rec-where">Square Software (PVT) Ltd<br>Dubai, UAE</div>
+      </div>
+
+      <div class="rec-row">
+        <div class="rec-when">&mdash; 2023</div>
+        <div class="rec-what">University of Ruhuna
+          <ul class="bullets">
+            <li>Final year project: administrative system for the university medical centre.</li>
+            <li>Degree title and dates &mdash; <span class="tosupply">TO SUPPLY</span></li>
+          </ul>
+        </div>
+        <div class="rec-where">Sri Lanka</div>
+      </div>
+    </div>
+
+    <p class="note">Mockup note &mdash; the footer on navodya.live describes you as "a motivated, responsible undergraduate" while the hero claims 5+ years. That line is dropped here. Decide which is current and keep only one.</p>
+  </section>
+
+  <!-- ═══ 08 — SKILLS ═══ -->
+  <section id="skills" class="invert" aria-labelledby="t8">
+    <div class="watermark" aria-hidden="true">08</div>
+    <p class="sheetno"><b>Sheet 08</b> &mdash; Get to know my</p>
+    <h2 class="small rise" id="t8">Skills</h2>
+
+    <div class="skillgrid rise">
+      <div>
+        <h3>Languages</h3>
+        <ul class="scope">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>C#</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <ul class="scope">
+          <li>.NET Core</li><li>NestJS</li><li>ExpressJS</li><li>Django</li><li>GraphQL</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Frontend</h3>
+        <ul class="scope">
+          <li>ReactJS</li><li>Next.js</li><li>Angular</li><li>Redux</li><li>Bootstrap</li><li>Tailwind</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data &amp; platform</h3>
+        <ul class="scope">
+          <li>PostgreSQL</li><li>MySQL</li><li>MsSQL</li><li>MongoDB</li><li>Redis</li><li>Azure</li><li>AWS</li><li>Docker</li><li>Git</li>
+        </ul>
+      </div>
+    </div>
+    <div class="band" aria-hidden="true">
+      <div class="band-track"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C#</span><span>.NET Core</span><span>NestJS</span><span>ExpressJS</span><span>Django</span><span>GraphQL</span><span>ReactJS</span><span>Next.js</span><span>Angular</span><span>Redux</span><span>Bootstrap</span><span>Tailwind</span><span>PostgreSQL</span><span>MySQL</span><span>MsSQL</span><span>MongoDB</span><span>Redis</span><span>Azure</span><span>AWS</span><span>Docker</span><span>Git</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C#</span><span>.NET Core</span><span>NestJS</span><span>ExpressJS</span><span>Django</span><span>GraphQL</span><span>ReactJS</span><span>Next.js</span><span>Angular</span><span>Redux</span><span>Bootstrap</span><span>Tailwind</span><span>PostgreSQL</span><span>MySQL</span><span>MsSQL</span><span>MongoDB</span><span>Redis</span><span>Azure</span><span>AWS</span><span>Docker</span><span>Git</span></div>
+    </div>
+    <p class="note">Same twenty-six skills as the current site, grouped so a reader can tell which half of the stack you live in.</p>
+  </section>
+
+  <!-- ═══ 09 — PROJECT INDEX ═══ -->
+  <section id="index" aria-labelledby="t9">
+    <div class="watermark" aria-hidden="true">09</div>
+    <p class="sheetno"><b>Sheet 09</b> &mdash; Browse my recent</p>
+    <h2 class="small rise" id="t9">Other projects</h2>
+
+    <div class="filters" role="group" aria-label="Filter projects by domain">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="enterprise" aria-pressed="false">Enterprise</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI &amp; data</button>
+      <button type="button" data-filter="academic" aria-pressed="false">Academic</button>
+      <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+      <span class="count" id="pcount">10 shown</span>
+    </div>
+
+    <table class="index rise">
+      <thead><tr><th scope="col">Ref</th><th scope="col">Project</th><th scope="col">Years</th></tr></thead>
+      <tbody>
+        <tr data-domain="enterprise">
+          <td class="no">A&middot;01</td>
+          <td class="ttl">TalentCore &mdash; HR Management System <span>Full-stack HR platform for employee management, payroll processing, leave tracking and attendance. Scalable ASP.NET Core REST APIs with JWT/RBAC, reusable React components, normalized PostgreSQL schemas, CI/CD and Docker-based AWS deployments. <em>UUDS Aero DWC LLC</em></span></td>
+          <td class="yr">2025</td>
+        </tr>
+        <tr data-domain="enterprise">
+          <td class="no">B&middot;01</td>
+          <td class="ttl">Travelogue &mdash; Travel Management System <span>Full-stack travel platform handling customer sign-up, flight and hotel bookings, and payment processing. Stripe integration, JWT-based RBAC, and caching strategies for high-traffic load. <em>Hayleys Advantis</em></span></td>
+          <td class="yr">2024&ndash;25</td>
+        </tr>
+        <tr data-domain="ai">
+          <td class="no">C&middot;01</td>
+          <td class="ttl">AI Computer Vision &mdash; Customer Experience Measurement <span>Customer experience measurement using computer vision. React.js front end, Node.js and MongoDB analytics backend, AWS for scale, TensorFlow and OpenCV for ML-based insights. <em>Sri Lanka Telecom</em></span></td>
+          <td class="yr">2023</td>
+        </tr>
+        <tr data-domain="ai">
+          <td class="no">C&middot;02</td>
+          <td class="ttl">Biomedical System <span>MERN application for processing and visualizing medical data. DICOM and OpenCV for imaging, NumPy for data processing. <em>Sri Lanka Telecom</em></span></td>
+          <td class="yr">2023</td>
+        </tr>
+        <tr data-domain="academic">
+          <td class="no">D&middot;01</td>
+          <td class="ttl">Medical Center Administrative System <span>Final year project for the University of Ruhuna medical centre. MERN stack with REST APIs, JWT authentication and Redux state management for end-to-end administration. <em>University of Ruhuna</em></span></td>
+          <td class="yr">2023</td>
+        </tr>
+        <tr data-domain="academic">
+          <td class="no">D&middot;02</td>
+          <td class="ttl">Election Voting Management System <span>Built at the SLIIT CODEFEST Hackathon Finals 2022 as team leader. Secure voting platform in PHP, jQuery and Ajax, with backend security and SQL database management. <em>SLIIT CODEFEST 2022</em></span></td>
+          <td class="yr">2023</td>
+        </tr>
+        <tr data-domain="ai">
+          <td class="no">D&middot;03</td>
+          <td class="ttl">Recommendation System &mdash; Social Media Analysis <span>Research project: candidate profile analysis from social media data, evaluating technical knowledge, problem-solving and emotional intelligence as a pre-interview assessment pipeline. NLP and deep learning. <em>University of Ruhuna</em></span></td>
+          <td class="yr">&mdash;</td>
+        </tr>
+        <tr data-domain="academic">
+          <td class="no">D&middot;04</td>
+          <td class="ttl">Coin Sorting System <span>Automated coin recognition and sorting in MATLAB, using image processing and computer vision for feature extraction, segmentation and classification. <em>University of Ruhuna</em></span></td>
+          <td class="yr">2022</td>
+        </tr>
+        <tr data-domain="academic">
+          <td class="no">D&middot;05</td>
+          <td class="ttl">Online Bookstore Management System <span>Java bookstore with authentication, browsing and search, cart, order history and an admin panel. Preference-based recommendations, payment gateway integration, and encryption for sensitive data. <em>University of Ruhuna</em></span></td>
+          <td class="yr">2021</td>
+        </tr>
+        <tr data-domain="personal">
+          <td class="no">E&middot;01</td>
+          <td class="ttl">Travel &amp; Tour Website <span>Responsive travel site with an immersive UI in HTML, CSS and Bootstrap, over a Node.js/Express backend with MongoDB. <em>Personal project</em></span></td>
+          <td class="yr">2022&ndash;23</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">All fourteen projects from navodya.live are here &mdash; four as full case studies above, ten in this index. Every project is currently marked Private on your site; screenshots or links on even two of them would change how this page reads.</p>
+  </section>
+
+  <!-- ═══ 10 — WRITING ═══ -->
+  <section id="writing" class="invert" aria-labelledby="t10">
+    <div class="watermark" aria-hidden="true">10</div>
+    <p class="sheetno"><b>Sheet 10</b> &mdash; My writings</p>
+    <h2 class="small rise" id="t10">Articles</h2>
+
+    <table class="writing rise">
+      <thead><tr><th scope="col">Ref</th><th scope="col">Article</th><th scope="col">Published</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="no">01</td>
+          <td class="ttl">OOP Concepts <span>The foundation of the OOP concepts you need to know as a beginner.</span></td>
+          <td class="dt">13 Feb 2024</td>
+        </tr>
+        <tr>
+          <td class="no">02</td>
+          <td class="ttl">SOLID Principles with Real World Examples <span>The foundation of the SOLID principles you need to know as a beginner.</span></td>
+          <td class="dt">23 Feb 2024</td>
+        </tr>
+        <tr>
+          <td class="no">03</td>
+          <td class="ttl">MERN Stack CRUD, Part 1 <span>Introduction to the MERN stack and setting up your environment.</span></td>
+          <td class="dt">5 Mar 2024</td>
+        </tr>
+        <tr>
+          <td class="no">04</td>
+          <td class="ttl">MERN Stack CRUD, Part 2 <span>Backend development with Node.js and Express.</span></td>
+          <td class="dt">5 Mar 2024</td>
+        </tr>
+        <tr>
+          <td class="no">05</td>
+          <td class="ttl">MERN Stack CRUD, Part 3 <span>Frontend development with React.</span></td>
+          <td class="dt">5 Mar 2024</td>
+        </tr>
+        <tr>
+          <td class="no">06</td>
+          <td class="ttl">MERN Stack CRUD, Part 4 <span>Full-stack integration: bringing frontend and backend together.</span></td>
+          <td class="dt">10 Mar 2024</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cta-row">
+      <a class="btn ghost" href="#contact">View all on Medium</a>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <footer id="contact">
+    <div style="grid-column:1/-1">
+      <p class="sheetno"><b>Sheet 11</b> &mdash; Connect with me</p>
+      <p class="big" style="margin-bottom:2.5rem">Hiring for something that has to <em>hold up under audit?</em></p>
+
+      <div class="contactgrid">
+        <div class="detail">
+          <div class="row"><span class="k">Location</span><span class="v">DIC, Dubai, UAE</span></div>
+          <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:navodyase.official@gmail.com">navodyase.official@gmail.com</a></span></div>
+          <div class="row"><span class="k">Call</span><span class="v"><a href="tel:+971529858737">+971 52 985 8737</a></span></div>
+          <div class="row"><span class="k">Elsewhere</span><span class="v">LinkedIn &middot; GitHub &middot; Medium</span></div>
+          <div class="cta-row" style="margin-top:0.75rem">
+            <a class="btn" href="mailto:navodyase.official@gmail.com">Hire me</a>
+            <a class="btn ghost" href="#top">Download CV</a>
+          </div>
+        </div>
+
+        <form class="detail" onsubmit="return false">
+          <h3>Send me a message</h3>
+          <div class="cfield"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name"></div>
+          <div class="cfield"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email"></div>
+          <div class="cfield"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message"></textarea></div>
+          <div><button class="btn" type="submit">Send message</button></div>
+          <p class="note" style="margin-top:0.5rem">Mockup only &mdash; this form is not wired to anything yet.</p>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <div class="colophon">
+    <span>Navodya Fernando &middot; mockup, rev F &middot; content from navodya.live</span>
+    <span>Bodoni Moda &middot; Newsreader &middot; Jost &middot; IBM Plex Mono</span>
+  </div>
+
+</div>
+</body>
+</html>
