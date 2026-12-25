@@ -1,0 +1,20 @@
+.rail, .progress, .ticks, .grain, .cover, .skip, .masthead,
+.filters, .cta-row, .watermark, form { display: none !important; }
+  /* !important, because the dark-mode block selects at higher specificity */
+  :root, .invert,
+  :root:not([data-theme="light"]), :root:not([data-theme="light"]) .invert,
+  :root[data-theme="dark"], :root[data-theme="dark"] .invert {
+    --paper: #fff !important; --paper-2: #fff !important; --sheet: #fff !important; --well: #f4f4f4 !important;
+    --ink: #111 !important; --ink-2: #333 !important; --ink-3: #666 !important;
+    --rule: #bbb !important; --rule-soft: #ddd !important; --grid: transparent !important;
+    --mark: #6B1E47 !important; --mark-soft: #f6eaf1 !important;
+    --brass: #85631F !important; --brass-soft: #f7f1e2 !important;
+  }
+  body { background: #fff; font-size: 10.5pt; }
+  .sheet { max-width: none; border: 0; }
+  section, footer { padding: 1.4cm 0 1cm; break-inside: avoid-page; background: #fff !important; }
+  .rise, .w > i, .cell, .dwg rect, .dwg text, .tb-cell, .index tbody tr, .rec-row,
+  .elev .bar, .elev .bar-now { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  h1 { font-size: 30pt; } h2 { font-size: 20pt; }
+  a[href^="http"]::after, a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; }
