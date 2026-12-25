@@ -73,11 +73,6 @@ section > *:not(.watermark) { position: relative; z-index: 1; }
   color: var(--ink-3); margin: 0 0 2.25rem;
 }
 .sheetno b { color: var(--mark); font-weight: 600; font-family: var(--f-data); letter-spacing: 0.12em; }
-.sheetno::after {
-  content: ""; flex: 1; height: 1px; background: var(--rule);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 1.2s cubic-bezier(.19,1,.22,1) .1s;
-}
 /* ══════════════════════════════════════════════════════════════
    01 — TITLE BLOCK + HERO ELEVATION
    ══════════════════════════════════════════════════════════════ */
@@ -132,11 +127,6 @@ footer a:hover, footer a:focus-visible { color: var(--ink); }
 @media (max-width: 620px) { .register .ct { display: none; } }
 /* 3 — nav underline wipes in from the left rather than appearing */
 .masthead nav a { position: relative; border-bottom-color: transparent !important; }
-.masthead nav a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: var(--mark); transform: scaleX(0); transform-origin: left;
-  transition: transform .32s cubic-bezier(.22,.75,.3,1);
-}
 .masthead nav a:hover::after,
 .masthead nav a:focus-visible::after,
 .masthead nav a.active::after { transform: scaleX(1); }

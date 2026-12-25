@@ -1,0 +1,310 @@
+html.js .wordmark { font-family: var(--f-display); font-weight: 500; font-size: 1.125rem; letter-spacing: 0.04em; text-transform: none; display: flex; align-items: baseline; gap: 0.7rem; }
+html.js .wordmark i { font-style: normal; color: var(--mark); }
+html.js .wordmark em { font-style: normal; font-family: var(--f-data); font-size: 0.5625rem; font-weight: 400; letter-spacing: 0.22em; color: var(--ink-3); }
+/* oversized sheet numeral, watermarked into the corner */
+html.js .watermark {
+  position: absolute; top: clamp(1rem, 3vw, 2.5rem); right: clamp(0.5rem, 2vw, 2rem);
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(5.5rem, 15vw, 14rem); line-height: 0.8;
+  letter-spacing: -0.015em;
+  color: var(--mark); opacity: 0.09;
+  pointer-events: none; user-select: none; z-index: 0;
+}
+html.js .sheetno::after {
+  content: ""; flex: 1; height: 1px; background: var(--rule);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.2s cubic-bezier(.19,1,.22,1) .1s;
+}
+html.js .in .sheetno::after { transform: scaleX(1); }
+@keyframes ping { 70%,100% { box-shadow: 0 0 0 0.5rem transparent; } }
+html.js .draw { stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--len, 400); }
+html.js .in .draw { animation: drawIn 1.5s cubic-bezier(.33,1,.68,1) forwards; }
+@keyframes drawIn { to { stroke-dashoffset: 0; } }
+/* ══════════════════════════════════════════════════════════════
+   MOTION
+   ══════════════════════════════════════════════════════════════ */
+html.js .rise { opacity: 0; transform: translateY(1rem); transition: opacity .8s cubic-bezier(.22,.75,.3,1), transform .8s cubic-bezier(.22,.75,.3,1); }
+html.js .in .rise { opacity: 1; transform: none; }
+html.js .in .rise:nth-child(2) { transition-delay: .08s; }
+html.js .in .rise:nth-child(3) { transition-delay: .16s; }
+html.js .in .rise:nth-child(4) { transition-delay: .24s; }
+html.js .in .rise:nth-child(5) { transition-delay: .32s; }
+@keyframes settle { from { opacity: 0; transform: rotate(-6deg) scale(1.08); } to { opacity: 1; transform: rotate(-0.8deg) scale(1); } }
+html.js .in .stamp { animation: settle .6s cubic-bezier(.2,1.35,.4,1) .4s both; }
+@media (prefers-reduced-motion: reduce) {
+html.js .rise { opacity: 1; transform: none; transition: none; }
+html.js .in .stamp { animation: none; }
+html.js .stamp { transform: none; }
+html.js .draw, html.js .in .draw { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+html.js .sheetno::after { transform: scaleX(1); transition: none; }
+html.js .dot.pulse { animation: none; }
+html.js .progress { display: none; }
+html.js .btn:hover { transform: none; }
+}
+/* ══════════════════════════════════════════════════════════════
+   MOTION SYSTEM — the page plots itself like a drawing
+   ══════════════════════════════════════════════════════════════ */
+/* 1 — headline words rise out of their own baseline */
+/* the clip box must sit below the baseline or descenders get shaved */
+html.js .w { display: inline-block; overflow: hidden; vertical-align: top;
+     padding-bottom: 0.22em; margin-bottom: -0.22em; }
+html.js .w > i {
+  display: inline-block; font-style: inherit;
+  transform: translateY(104%);
+  transition: transform .9s cubic-bezier(.19,1,.22,1);
+  transition-delay: calc(var(--d, 0) * 55ms);
+}
+html.js .in .w > i { transform: none; }
+/* 2 — matrix fills in a diagonal wave */
+html.js .matrix .cell {
+  opacity: 0; transform: scale(.35);
+  transition: opacity .35s linear, transform .55s cubic-bezier(.2,1.45,.4,1);
+  transition-delay: calc(var(--d, 0) * 34ms + 220ms);
+}
+html.js .in .matrix .cell { opacity: 1; transform: none; }
+/* 3 — drawings: lines plot, then boxes and callouts appear */
+html.js .dwg rect {
+  opacity: 0;
+  transition: opacity .45s ease-out;
+  transition-delay: calc(var(--d, 0) * 70ms + 120ms);
+}
+html.js .in .dwg rect { opacity: 1; }
+html.js .dwg text {
+  opacity: 0;
+  transition: opacity .5s ease-out;
+  transition-delay: calc(var(--d, 0) * 40ms + 420ms);
+}
+html.js .in .dwg text { opacity: 1; }
+/* 4 — tabular rows deal in */
+html.js .index tbody tr, html.js .rec-row {
+  opacity: 0; transform: translateY(.7rem);
+  transition: opacity .55s ease-out, transform .55s cubic-bezier(.22,.75,.3,1);
+  transition-delay: calc(var(--d, 0) * 75ms);
+}
+html.js .in .index tbody tr, html.js .in .rec-row { opacity: 1; transform: translateY(0); }
+/* hover indent must still win after the reveal settles */
+html.js .in .rec-row:hover { transform: translateY(0); }
+/* 5 — title-block cells ink in one at a time */
+html.js .titleblock .tb-cell {
+  opacity: 0;
+  transition: opacity .5s ease-out;
+  transition-delay: calc(var(--d, 0) * 85ms + 480ms);
+}
+html.js .in .titleblock .tb-cell { opacity: 1; }
+/* 6 — oversized sheet numeral drifts against the scroll */
+html.js .watermark { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+html.js .w > i { transform: none; transition: none; }
+html.js .matrix .cell { opacity: 1; transform: none; transition: none; }
+html.js .dwg rect, html.js .dwg text { opacity: 1; transition: none; }
+html.js .index tbody tr, html.js .rec-row { opacity: 1; transform: none; transition: none; }
+html.js .titleblock .tb-cell { opacity: 1; transition: none; }
+html.js .watermark { transform: none !important; }
+}
+html.js .elev .bar, html.js .elev .bar-now { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform .9s cubic-bezier(.19,1,.22,1); }
+html.js .in .elev .bar, html.js .in .elev .bar-now { transform: scaleX(1); }
+html.js .invert::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  background: var(--curtain);
+  transform: scaleY(1); transform-origin: bottom;
+  transition: transform .85s cubic-bezier(.76,0,.24,1);
+  pointer-events: none;
+}
+/* 2 — expertise: cards stagger, and each bullet rule draws outward */
+html.js .expertise .xp {
+  opacity: 0; transform: translateY(0.8rem);
+  transition: opacity .6s ease-out, transform .6s cubic-bezier(.22,.75,.3,1);
+  transition-delay: calc(var(--d, 0) * 80ms + 300ms);
+}
+html.js .in .expertise .xp { opacity: 1; transform: none; }
+html.js .xp li::before {
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .45s cubic-bezier(.22,.75,.3,1);
+  transition-delay: calc(var(--d, 0) * 80ms + var(--li, 0) * 55ms + 520ms);
+}
+html.js .in .xp li::before { transform: scaleX(1); }
+html.js .masthead nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--mark); transform: scaleX(0); transform-origin: left;
+  transition: transform .32s cubic-bezier(.22,.75,.3,1);
+}
+html.js .register tr:hover td:first-child::before, html.js .index tbody tr:hover td:first-child::before { transform: scaleY(1); }
+html.js .writing tbody tr { transition: transform .3s cubic-bezier(.22,.75,.3,1); }
+html.js .writing tbody tr:hover { transform: translateX(0.5rem); }
+/* 7 — progress bar carries a tick per sheet */
+html.js .ticks { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 59; pointer-events: none; }
+html.js .ticks i { position: absolute; top: 0; width: 1px; height: 2px; background: var(--rule); }
+@keyframes roll {
+  0%   { transform: translateY(0);      opacity: 1; }
+  45%  { transform: translateY(-0.5em); opacity: 0; }
+  55%  { transform: translateY(0.5em);  opacity: 0; }
+  100% { transform: translateY(0);      opacity: 1; }
+}
+html.js .cfield::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--mark); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s cubic-bezier(.22,.75,.3,1); pointer-events: none;
+}
+html.js .index tbody tr.going { opacity: 0; transform: translateX(-0.6rem); }
+html.js .detail .row .v a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+  background: var(--mark); transform: scaleX(0); transform-origin: left;
+  transition: transform .32s cubic-bezier(.22,.75,.3,1);
+}
+@media (prefers-reduced-motion: reduce) {
+html.js .invert::after { display: none; }
+html.js .expertise .xp { opacity: 1; transform: none; transition: none; }
+html.js .xp li::before { transform: scaleX(1); transition: none; }
+html.js .masthead nav a::after, html.js .register tr td:first-child::before, html.js .index tbody tr td:first-child::before, html.js .detail .row .v a::after, html.js .cfield::after { transition: none; }
+html.js .register tr:hover, html.js .index tbody tr:hover, html.js .writing tbody tr:hover { transform: none; }
+html.js .rail .sheetnow.roll { animation: none; }
+html.js .ticks { display: none; }
+html.js .index tbody tr.going { opacity: 1; transform: none; }
+html.js .case-head h2 { transform: none !important; }
+}
+/* 1 — the cover sheet: a monogram, a rule, then it lifts away */
+html.js .cover {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--curtain);
+  display: grid; place-content: center; justify-items: center; gap: 1.1rem;
+  transition: transform 1s cubic-bezier(.76,0,.24,1), opacity .5s ease-in .5s;
+  transform-origin: top;
+}
+html.js .cover .mono {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: clamp(3.5rem, 12vw, 7rem); line-height: 1;
+  letter-spacing: 0.02em; color: var(--ink);
+  opacity: 0; transform: translateY(0.5rem);
+  animation: coverIn .8s cubic-bezier(.19,1,.22,1) .15s forwards;
+}
+html.js .cover .mono i { font-style: normal; color: var(--mark); }
+html.js .cover .rule { width: min(32vw, 16rem); height: 1px; background: var(--rule); transform: scaleX(0); animation: coverRule .9s cubic-bezier(.19,1,.22,1) .35s forwards; }
+html.js .cover .cap {
+  font-family: var(--f-ui); font-size: 0.6875rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--ink-3);
+  opacity: 0; animation: coverIn .7s ease-out .6s forwards;
+}
+@keyframes coverIn { to { opacity: 1; transform: none; } }
+@keyframes coverRule { to { transform: scaleX(1); } }
+html.js .cover.lift { transform: translateY(-101%); opacity: 0; pointer-events: none; }
+html.js body.loading { overflow: hidden; }
+/* 2 — the rotating role line under the name */
+html.js .roles {
+  font-family: var(--f-ui); font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+  font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--mark); margin: 0 0 1.6rem; height: 1.7em; overflow: hidden; position: relative;
+}
+html.js .roles span {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  opacity: 0; transform: translateY(0.7em);
+  transition: opacity .5s ease-out, transform .5s cubic-bezier(.19,1,.22,1);
+}
+html.js .roles span.on { opacity: 1; transform: none; }
+html.js .roles span.off { opacity: 0; transform: translateY(-0.7em); }
+html.js .roles::after {
+  content: ""; position: absolute; left: 0; bottom: 0.1em; width: 1px; height: 1em;
+  background: var(--mark); opacity: 0;
+}
+html.js .band-track { display: flex; width: max-content; gap: 2.5rem; animation: drift 46s linear infinite; }
+html.js .band:hover .band-track, html.js .band:focus-within .band-track { animation-play-state: paused; }
+html.js .band-track span {
+  font-family: var(--f-display); font-weight: 500; font-size: 1.5rem;
+  letter-spacing: -0.004em; color: var(--ink-2); white-space: nowrap;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+html.js .band-track span::after { content: ""; width: 5px; height: 5px; background: var(--brass); transform: rotate(45deg); }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+html.js .cover { display: none; }
+html.js body.loading { overflow: visible; }
+html.js .roles { height: auto; }
+html.js .roles span { position: static; opacity: 1; transform: none; transition: none; }
+html.js .roles span:not(:first-child) { display: none; }
+html.js .band-track { animation: none; }
+html.js .xp:hover { transform: none; box-shadow: none; }
+html.js .stamp:hover { transform: none; }
+}
+html.js .in .plate-frame img { transform: scale(1); }
+/* the sheet lifts off the plate, same language as the slabs */
+html.js .plate-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: var(--sheet);
+  transform: scaleY(1); transform-origin: bottom;
+  transition: transform 1.05s cubic-bezier(.76,0,.24,1) .25s;
+  pointer-events: none;
+}
+html.js .in .plate-frame::after { transform: scaleY(0); }
+/* a wine hairline sweeps the base on hover */
+html.js .plate-sweep {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 4;
+  background: var(--mark); transform: scaleX(0); transform-origin: left;
+  transition: transform .55s cubic-bezier(.22,.75,.3,1);
+}
+@media (prefers-reduced-motion: reduce) {
+html.js .plate-frame img { transform: none; transition: none; }
+html.js .plate-frame::after { display: none; }
+html.js .plate-frame:hover img { transform: none; }
+html.js .plate-sweep { display: none; }
+}
+html.js .plate-frame .pl-mono { opacity: 0; }
+html.js .plate-frame[data-finish="mono"] .pl-colour { opacity: 0; }
+html.js .mark-mono {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: clamp(3.25rem, 9vw, 5.5rem); line-height: 0.9;
+  letter-spacing: 0.02em; color: var(--ink);
+  opacity: 0; transform: translateY(0.6rem);
+  transition: opacity .8s ease-out .55s, transform .8s cubic-bezier(.19,1,.22,1) .55s;
+}
+html.js .mark-mono i { font-style: normal; color: var(--mark); }
+html.js .in .mark-mono { opacity: 1; transform: none; }
+html.js .mark-rule {
+  width: 5.5rem; height: 1px; background: var(--mark);
+  transform: scaleX(0); transition: transform .8s cubic-bezier(.19,1,.22,1) .8s;
+}
+html.js .in .mark-rule { transform: scaleX(1); }
+html.js .mark-role {
+  font-family: var(--f-ui); font-size: 0.75rem; font-weight: 400;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-3);
+  opacity: 0; transition: opacity .7s ease-out 1s;
+}
+html.js .in .mark-role { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+html.js .mark-mono, html.js .mark-role { opacity: 1; transform: none; transition: none; }
+html.js .mark-rule { transform: scaleX(1); transition: none; }
+}
+/* ══════════════════════════════════════════════════════════════
+   DIAGRAM LIFE — signal travelling through the drawings
+   ══════════════════════════════════════════════════════════════ */
+/* a short bright segment runs the length of each accent path.
+   the base path stays solid; this is a clone laid over it. */
+/* a pip of signal rides each accent path */
+html.js .dwg .pip { fill: var(--mark);  stroke: var(--sheet); stroke-width: 1; pointer-events: none; }
+html.js .dwg .pip-brass { fill: var(--brass); }
+html.js .dwg .pip-halo { fill: var(--mark);  opacity: 0.18; pointer-events: none; }
+html.js .dwg .pip-halo.pip-brass { fill: var(--brass); }
+@keyframes liveRing {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  70%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+/* ══════════════════════════════════════════════════════════════
+   SURFACE EFFECTS
+   ══════════════════════════════════════════════════════════════ */
+/* a whisper of print grain over the whole document */
+html.js .grain {
+  position: fixed; inset: 0; z-index: 70; pointer-events: none;
+  opacity: 0.4; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/>\
+<feColorMatrix type='saturate' values='0'/></filter>\
+<rect width='180' height='180' filter='url(%23n)' opacity='0.5'/></svg>");
+  background-size: 180px 180px;
+}
+@media (prefers-reduced-motion: reduce) {
+html.js .dwg .pip, html.js .dwg .pip-halo { display: none; }
+html.js .elev .live-ring { animation: none; opacity: 0; }
+html.js .grain { display: none; }
+html.js .dwg rect:hover { stroke-width: 1; filter: none; }
+}
