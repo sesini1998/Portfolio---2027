@@ -11,11 +11,11 @@ test('every in-page anchor resolves to an element', async ({ page }) => {
   expect(broken).toEqual([]);
 });
 
-test('the register links to eleven distinct sheets', async ({ page }) => {
+test('the register links to twelve distinct sheets', async ({ page }) => {
   const hrefs = await page.locator('.register .ti a')
     .evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-  expect(hrefs).toHaveLength(11);
-  expect(new Set(hrefs).size).toBe(11);
+  expect(hrefs).toHaveLength(12);
+  expect(new Set(hrefs).size).toBe(12);
 });
 
 test('the undergraduate line is gone and fourteen TO SUPPLY cells remain', async ({ page }) => {

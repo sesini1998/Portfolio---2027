@@ -256,7 +256,7 @@
     mast.classList.toggle('invert', dark);
     if (rail) rail.classList.toggle('invert', dark);
     if (now) {
-      var label = ('0' + Math.max(0, Math.min(index, total - 1))).slice(-2);
+      var label = ('0' + (Math.max(0, Math.min(index, total - 1)) + 1)).slice(-2);  // sheets are numbered from 01
       if (now.textContent !== label) {
         now.textContent = label;
         if (!reduce) {
