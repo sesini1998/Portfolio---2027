@@ -188,23 +188,6 @@ html.js .cover .cap {
 @keyframes coverRule { to { transform: scaleX(1); } }
 html.js .cover.lift { transform: translateY(-101%); opacity: 0; pointer-events: none; }
 html.js body.loading { overflow: hidden; }
-/* 2 — the rotating role line under the name */
-html.js .roles {
-  font-family: var(--f-ui); font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
-  font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--mark); margin: 0 0 1.6rem; height: 1.7em; overflow: hidden; position: relative;
-}
-html.js .roles span {
-  position: absolute; inset: 0; display: flex; align-items: center;
-  opacity: 0; transform: translateY(0.7em);
-  transition: opacity .5s ease-out, transform .5s cubic-bezier(.19,1,.22,1);
-}
-html.js .roles span.on { opacity: 1; transform: none; }
-html.js .roles span.off { opacity: 0; transform: translateY(-0.7em); }
-html.js .roles::after {
-  content: ""; position: absolute; left: 0; bottom: 0.1em; width: 1px; height: 1em;
-  background: var(--mark); opacity: 0;
-}
 html.js .band-track { display: flex; width: max-content; gap: 2.5rem; animation: drift 46s linear infinite; }
 html.js .band:hover .band-track, html.js .band:focus-within .band-track { animation-play-state: paused; }
 html.js .band-track span {
@@ -218,9 +201,6 @@ html.js .band-track span::after { content: ""; width: 5px; height: 5px; backgrou
 html { scroll-behavior: auto; }
 html.js .cover { display: none; }
 html.js body.loading { overflow: visible; }
-html.js .roles { height: auto; }
-html.js .roles span { position: static; opacity: 1; transform: none; transition: none; }
-html.js .roles span:not(:first-child) { display: none; }
 html.js .band-track { animation: none; }
 html.js .xp:hover { transform: none; box-shadow: none; }
 html.js .stamp:hover { transform: none; }

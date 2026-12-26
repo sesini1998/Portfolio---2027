@@ -114,20 +114,6 @@
     }
   }
 
-  /* ── the role line cycles ──────────────────────────────────────── */
-  var roleWrap = document.getElementById('roles');
-  if (roleWrap && !reduce) {
-    var roles = Array.prototype.slice.call(roleWrap.children), ri = 0;
-    setInterval(function () {
-      roles[ri].classList.remove('on');
-      roles[ri].classList.add('off');
-      var prev = roles[ri];
-      setTimeout(function () { prev.classList.remove('off'); }, 520);
-      ri = (ri + 1) % roles.length;
-      roles[ri].classList.add('on');
-    }, 2800);
-  }
-
 
   /* ── signal running through the drawings ───────────────────────── */
   function energise(scope) {

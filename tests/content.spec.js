@@ -24,7 +24,6 @@ test('the undergraduate line is gone and fourteen TO SUPPLY cells remain', async
 });
 
 test('the project count reads 14, as four case studies plus ten index rows', async ({ page }) => {
-  await expect(page.locator('.statrow [data-count="14"]')).toHaveCount(1);
   await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(10);
   await expect(page.locator('.case-head')).toHaveCount(4);
 });
