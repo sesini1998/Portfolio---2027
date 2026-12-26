@@ -25,11 +25,11 @@ test('reduced motion removes the cover, the band drift and the parallax', async 
 
 test('the project filter narrows the index and restores it', async ({ page }) => {
   await page.goto(fileUrl('src/index.html'));
-  await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(10);
+  await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(14);
   await page.locator('.filters button[data-filter="ai"]').click();
   await expect(page.locator('.index tbody tr[data-domain]:visible')).toHaveCount(3);
   await page.locator('.filters button[data-filter="all"]').click();
-  await expect(page.locator('.index tbody tr[data-domain]:visible')).toHaveCount(10);
+  await expect(page.locator('.index tbody tr[data-domain]:visible')).toHaveCount(14);
 });
 
 test('the forty-per-cent figure counts up to its final value', async ({ page }) => {

@@ -23,9 +23,14 @@ test('the undergraduate line is gone and fourteen TO SUPPLY cells remain', async
   await expect(page.locator('.tosupply')).toHaveCount(14);
 });
 
-test('the project count reads 14, as four case studies plus ten index rows', async ({ page }) => {
-  await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(10);
+test('the index lists all fourteen projects, four of which have their own sheet', async ({ page }) => {
+  await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(14);
   await expect(page.locator('.case-head')).toHaveCount(4);
+  // the four with a sheet cross-reference it from the Ref column
+  await expect(page.locator('.index tbody .no a')).toHaveCount(4);
+  for (const href of ['#work', '#lms', '#spell', '#firefox']) {
+    await expect(page.locator(`.index tbody .no a[href="${href}"]`)).toHaveCount(1);
+  }
 });
 
 test('the four regulators and the forty per cent survived the port', async ({ page }) => {
