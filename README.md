@@ -66,4 +66,17 @@ Tracked in `docs/design.md` §8:
 4. Degree title and dates for the education entry.
 5. Real LinkedIn, GitHub and Medium URLs.
 6. `src/cv/navodya-fernando-cv.pdf`.
-7. A mail service for the contact form — until then it shows a mailto fallback.
+7. A Formspree form id — see below. Until it is set, the contact form shows a
+   mailto fallback instead of pretending to send.
+
+## Switching the contact form on
+
+The form posts to [Formspree](https://formspree.io). Create a free form there,
+then replace `FORM_ID` in the `<form action>` of `src/index.html` with the id
+it gives you (something like `xdkogqwe`). That is the only change: the note
+under the form turns itself into a plain mailto line, and submissions go over
+fetch so the page never navigates away. Without JavaScript the form posts
+normally and Formspree renders its own thank-you page.
+
+Free tier is 50 submissions a month. A hidden `_gotcha` field catches the
+simplest bots; Formspree does the rest.

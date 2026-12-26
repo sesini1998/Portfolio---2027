@@ -304,6 +304,34 @@
     }
   }
 
+  /* ── contact form: posted over fetch so the page never navigates away ─ */
+  var form = document.getElementById('cf');
+  var cfnote = document.getElementById('cf-status');
+  if (form && cfnote) {
+    var mailto = 'Prefer email? <a href="mailto:navodyase.official@gmail.com">navodyase.official@gmail.com</a>.';
+    var live = form.action.indexOf('FORM_ID') < 0;  // the endpoint has been filled in
+    if (live) cfnote.innerHTML = mailto;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!live) return;                            // the note already says so
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      cfnote.textContent = 'Sending…';
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        cfnote.textContent = 'Thank you — your message is with me.';
+      }).catch(function () {
+        btn.disabled = false;
+        cfnote.innerHTML = 'That did not send. ' + mailto;
+      });
+    });
+  }
+
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
   window.addEventListener('resize', function () { layTicks(); if (!ticking) { ticking = true; requestAnimationFrame(sync); } });
   layTicks();
