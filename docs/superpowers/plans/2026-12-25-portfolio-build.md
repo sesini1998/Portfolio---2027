@@ -44,21 +44,21 @@
 - Consumes: nothing.
 - Produces: `npm test` runs Playwright against `src/index.html` over `file://`; `npm start` serves `src/` on :3000. Section ids available to later tasks: `register, top, expertise, work, lms, spell, firefox, record, skills, index, writing, contact`.
 
-- [ ] **Step 1: `git init`, write `.gitignore` (`node_modules/`, `test-results/`, `playwright-report/`), and commit the existing `docs/`**
+- [x] **Step 1: `git init`, write `.gitignore` (`node_modules/`, `test-results/`, `playwright-report/`), and commit the existing `docs/`**
 
-- [ ] **Step 2: Save the approved mockup to `reference/mockup.html`**
+- [x] **Step 2: Save the approved mockup to `reference/mockup.html`**
 
 Fetch artifact `2a5f5c50-5c46-4e5e-b5d3-472e961f9122` and write it verbatim. This file is never served; it is the reference the extraction tasks diff against.
 
-- [ ] **Step 3: `npm init -y`, then `npm i -D @playwright/test serve` and `npx playwright install chromium`**
+- [x] **Step 3: `npm init -y`, then `npm i -D @playwright/test serve` and `npx playwright install chromium`**
 
 Set `"scripts": { "test": "playwright test", "start": "serve src -l 3000" }` and `"private": true`.
 
-- [ ] **Step 4: Write `playwright.config.js`**
+- [x] **Step 4: Write `playwright.config.js`**
 
 One `chromium` project, `use.baseURL` unset (tests navigate by `file://` path built from `import.meta.url`), `reporter: 'list'`, `fullyParallel: true`.
 
-- [ ] **Step 5: Write the failing test**
+- [x] **Step 5: Write the failing test**
 
 ```js
 // tests/smoke.spec.js
@@ -73,16 +73,16 @@ test('page loads with no console errors and all eleven sheets present', async ({
 });
 ```
 
-- [ ] **Step 6: Run it and watch it fail**
+- [x] **Step 6: Run it and watch it fail**
 
 Run: `npx playwright test tests/smoke.spec.js`
 Expected: FAIL — `src/index.html` does not exist.
 
-- [ ] **Step 7: Create `src/index.html`**
+- [x] **Step 7: Create `src/index.html`**
 
 Copy the mockup's `<body>` markup verbatim into a proper document: `<!doctype html>`, `<html lang="en">`, `<head>` with `<meta charset>`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<title>Navodya Fernando — Software Engineer, Dubai</title>`, the Google Fonts `<link>`s, and `<link rel="stylesheet">` placeholders for the six stylesheets of Task 2–4 plus `<script type="module" src="scripts/main.js" defer>`. Those files do not exist yet; the smoke test only asserts structure.
 
-- [ ] **Step 8: Run the test to verify it passes, then commit**
+- [x] **Step 8: Run the test to verify it passes, then commit**
 
 ```bash
 git add -A && git commit -m "chore: scaffold static portfolio project with Playwright"
@@ -101,7 +101,7 @@ git add -A && git commit -m "chore: scaffold static portfolio project with Playw
 - Consumes: Task 1's document skeleton.
 - Produces: every custom property named in Global Constraints, plus `--f-display`, `--f-body`, `--f-ui`, `--f-data`, `--gut`, `--measure`, `--curtain`. `.invert` re-declares the full token set and is the only class permitted to do so.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```js
 test('fonts resolve to the four intended families', async ({ page }) => {
@@ -117,17 +117,17 @@ test('no colour is declared only inside a media or theme block', async () => {
 });
 ```
 
-- [ ] **Step 2: Run both and watch them fail**
+- [x] **Step 2: Run both and watch them fail**
 
-- [ ] **Step 3: Write `src/styles/tokens.css`**
+- [x] **Step 3: Write `src/styles/tokens.css`**
 
 The four token blocks from the mockup in this order: bare `:root`, `.invert`, `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {…} :root:not([data-theme="light"]) .invert {…} }`, `:root[data-theme="dark"]` and its `.invert`. Values exactly as Global Constraints.
 
-- [ ] **Step 4: Write `src/styles/base.css`**
+- [x] **Step 4: Write `src/styles/base.css`**
 
 Reset, `body` with explicit `background: var(--paper)`, the type scale (`h1`, `h2`, `h3`, `.lede`, `.subhead`, `.note`), `:focus-visible`, `::selection`.
 
-- [ ] **Step 5: Run the tests to verify they pass, then commit**
+- [x] **Step 5: Run the tests to verify they pass, then commit**
 
 ---
 
@@ -141,7 +141,7 @@ Reset, `body` with explicit `background: var(--paper)`, the type scale (`h1`, `h
 - Consumes: Task 2's tokens.
 - Produces: proof that all three theme states render legibly. No new API.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 for (const [name, opts] of [
@@ -161,11 +161,11 @@ for (const [name, opts] of [
 
 Write a small `contrast(fg, bg)` helper in `tests/helpers.js` implementing WCAG relative luminance.
 
-- [ ] **Step 2: Run them, note which states fail**
+- [x] **Step 2: Run them, note which states fail**
 
-- [ ] **Step 3: Fix any token that fails, in `tokens.css` only**
+- [x] **Step 3: Fix any token that fails, in `tokens.css` only**
 
-- [ ] **Step 4: Run to verify all four pass, then commit**
+- [x] **Step 4: Run to verify all four pass, then commit**
 
 ---
 
@@ -180,7 +180,7 @@ Write a small `contrast(fg, bg)` helper in `tests/helpers.js` implementing WCAG 
 - Consumes: tokens from Task 2.
 - Produces: `.sheet`, `.rail`, `.masthead`, `section`, `.sheetno`, `.watermark` in layout.css; `.titleblock`, `.expertise/.xp`, `.case-head`, `.stamp`, `.prose`, `.scope`, `.revtable`, `.tosupply`, `.figure-big`, `.schematic/.elevation/.dwg`, `.elev`, `.rec-row`, `.index`, `.writing`, `.register`, `.plate`, `.filters`, `.band`, `.skillgrid`, `.contactgrid`, `.cfield`, `.detail`, `.statrow`, `.btn`, `.colophon` in components.css.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 for (const w of [360, 480, 768, 1024, 1440]) {
@@ -203,13 +203,13 @@ test('the contact link stays reachable in the masthead at 360px', async ({ page 
 });
 ```
 
-- [ ] **Step 2: Run them and watch them fail**
+- [x] **Step 2: Run them and watch them fail**
 
-- [ ] **Step 3: Write `src/styles/layout.css` and `src/styles/components.css`**
+- [x] **Step 3: Write `src/styles/layout.css` and `src/styles/components.css`**
 
 Port from the mockup. Keep every `overflow-x: auto` wrapper. Keep the two masthead breakpoints (≤860px hides Contents/Expertise/Skills/Writing; ≤480px also hides Experience and the revision tag).
 
-- [ ] **Step 4: Run to verify all pass, then commit**
+- [x] **Step 4: Run to verify all pass, then commit**
 
 ---
 
@@ -224,7 +224,7 @@ Port from the mockup. Keep every `overflow-x: auto` wrapper. Keep the two masthe
 - Consumes: component classes from Task 4.
 - Produces: `main.js` as an ES module with no exports, self-initialising on DOMContentLoaded. Reveal contract: `.rise`, `.w > i`, `.xp`, `.index tbody tr`, `.rec-row`, `.tb-cell`, `.dwg rect`, `.dwg text` are hidden only under `html.js` and revealed when their `section` gains `.in`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 test('all content is visible with JavaScript disabled', async ({ browser }) => {
@@ -261,21 +261,21 @@ test('the forty-per-cent figure counts up to its final value', async ({ page }) 
 });
 ```
 
-- [ ] **Step 2: Run them and watch them fail**
+- [x] **Step 2: Run them and watch them fail**
 
-- [ ] **Step 3: Add the no-JS guard to `src/index.html`**
+- [x] **Step 3: Add the no-JS guard to `src/index.html`**
 
 `<html lang="en" class="no-js">` and, as the first thing in `<head>`, `<script>document.documentElement.classList.replace('no-js','js')</script>`. Every reveal rule in `motion.css` is scoped under `html.js`. The cover `<div>` is created by `main.js` rather than living in the markup, so it cannot exist without JS.
 
-- [ ] **Step 4: Write `src/styles/motion.css`**
+- [x] **Step 4: Write `src/styles/motion.css`**
 
 Port the reveal, word-split, curtain, parallax, spark/pip, band, cover and hover rules from the mockup, each scoped under `html.js`, each with its `prefers-reduced-motion` opt-out.
 
-- [ ] **Step 5: Write `src/scripts/main.js`**
+- [x] **Step 5: Write `src/scripts/main.js`**
 
 Port the mockup's script. Internal functions: `splitWords(el)`, `energise(scope)` (SVG `animateMotion` pips), `countUp(scope)`, `layTicks()`, `sync()`, the filter handler, the role rotator, and the cover lift. Wrap the cover lift so `document.body.classList.remove('loading')` also runs from a `window.addEventListener('error')` handler.
 
-- [ ] **Step 6: Run all four tests to verify they pass, then commit**
+- [x] **Step 6: Run all four tests to verify they pass, then commit**
 
 ---
 
@@ -290,7 +290,7 @@ Port the mockup's script. Internal functions: `splitWords(el)`, `energise(scope)
 - Consumes: the finished page.
 - Produces: no new API; this task is the guard rail on content and access.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 test('every in-page anchor resolves to an element', async ({ page }) => {
@@ -323,13 +323,13 @@ test('every svg figure has an accessible name', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 2: Run them and watch them fail**
+- [x] **Step 2: Run them and watch them fail**
 
-- [ ] **Step 3: Add the skip link and any missing `aria-label`, fix anchor gaps**
+- [x] **Step 3: Add the skip link and any missing `aria-label`, fix anchor gaps**
 
 Skip link markup: `<a class="skip" href="#top">Skip to content</a>` as the first child of `<body>`, visually hidden until focused.
 
-- [ ] **Step 4: Run to verify all pass, then commit**
+- [x] **Step 4: Run to verify all pass, then commit**
 
 ---
 
@@ -344,7 +344,7 @@ Skip link markup: `<a class="skip" href="#top">Skip to content</a>` as the first
 - Consumes: all prior tasks.
 - Produces: a deployable `src/` directory.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```js
 test('print renders on white even when the OS is dark', async ({ page }) => {
@@ -357,29 +357,29 @@ test('print renders on white even when the OS is dark', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail**
+- [x] **Step 2: Run it and watch it fail**
 
-- [ ] **Step 3: Write `src/styles/print.css`**
+- [x] **Step 3: Write `src/styles/print.css`**
 
 Token overrides carrying `!important` on every value, with the selector list including `:root:not([data-theme="light"])` and `:root[data-theme="dark"]` so it outranks the dark block. Hide rail, progress, ticks, masthead, filters, cta-row, watermark, form, grain. `break-inside: avoid-page` on sections. Print link URLs after their text.
 
-- [ ] **Step 4: Add head metadata to `src/index.html`**
+- [x] **Step 4: Add head metadata to `src/index.html`**
 
 `<meta name="description">` (one sentence from the design doc's Intent), `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card=summary_large_image`, `<link rel="icon" href="assets/favicon.svg">`, `<link rel="canonical">`. Favicon is an inline-SVG monogram: wine `NF.` in a serif stack on the blush ground.
 
-- [ ] **Step 5: Generate `src/assets/og.png` at 1200×630**
+- [x] **Step 5: Generate `src/assets/og.png` at 1200×630**
 
 Render the monogram plate composition to PNG with a headless Playwright screenshot of a small standalone HTML file; commit the PNG, not the generator.
 
-- [ ] **Step 6: Point the two "Download CV" buttons at `cv/navodya-fernando-cv.pdf`**
+- [x] **Step 6: Point the two "Download CV" buttons at `cv/navodya-fernando-cv.pdf`**
 
 Write `src/cv/README.md` saying the PDF is supplied by Navodya and is intentionally untracked until provided.
 
-- [ ] **Step 7: Write `README.md`**
+- [x] **Step 7: Write `README.md`**
 
 What the project is, `npm start`, `npm test`, the file map, how to deploy (upload `src/` to any static host; the current site is a CRA build and is replaced wholesale), and the open items from design doc §8.
 
-- [ ] **Step 8: Run the full suite, verify green, then commit**
+- [x] **Step 8: Run the full suite, verify green, then commit**
 
 ```bash
 npm test && git add -A && git commit -m "feat: print stylesheet, metadata, favicon and deploy docs"
