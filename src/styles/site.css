@@ -1,0 +1,45 @@
+/* What the boards' own stylesheet cannot say.
+
+   design.css is copied verbatim from the design boards and is never edited.
+   This file holds the rules a servable page needs on top of it: the hidden
+   attribute, and the overflow repairs for everything that spilled past the
+   viewport in a real browser. The design's layout values live in inline styles
+   on the board markup, so reaching them needs !important.
+
+   The 390px mobile boards are a separate design; the small-screen rules below
+   approximate them rather than matching them. */
+
+/* The port marks every inactive branch with [hidden] (see tools/port.mjs), but
+   the boards set display inline, which outranks the user-agent rule. */
+[hidden] { display: none !important; }
+
+/* The tech marquee is 7800px of scrolling tape. The canvas clipped it at the
+   board's fixed edge; a real page has to clip it itself. */
+.rib { overflow: clip; }
+
+/* The orbit rings around the portrait carry dots that sit outside their ring,
+   and the rings spin — so at some phases the dots push the page sideways. Clip
+   past a margin wide enough that the dots still show in full. */
+.orb { overflow: clip; overflow-clip-margin: 14px; }
+
+/* Tooltips open to the right of their icon. The design ships .tip.r for the
+   ones at a right edge, but the board does not put it on the last icon. */
+footer .ht:last-of-type .tip { left: auto; right: 0; }
+
+@media (max-width: 600px) {
+  /* The stat strip is width:max-content and its columns do not shrink. */
+  .root div:has(> div > strong .num) {
+    flex-wrap: wrap !important;
+    width: auto !important;
+  }
+  .root div:has(> strong .num) { padding: 0 14px !important; }
+
+  /* 30px of card padding on a 360px screen leaves nothing for the content. */
+  .root .lift, .root .pc, .root .pp { padding: 20px !important; }
+
+  /* Architecture strips in the project cards: scroll them, not the page. */
+  .root .dg { overflow-x: auto !important; }
+
+  /* A tooltip wider than the phone is worse than no tooltip. */
+  .root .tip { display: none; }
+}

@@ -1,3 +1,7 @@
+> **Superseded.** This describes the previous eleven-sheet design. The site now
+> ships the design-canvas boards in `reference/boards/`; see the README and
+> `.claude/skills/dc-board-port/SKILL.md`. Kept for the history of the decisions.
+
 # Navodya Fernando — portfolio redesign
 
 **Design document · Rev F · 25 December 2026**

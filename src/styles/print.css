@@ -1,20 +1,37 @@
-.rail, .progress, .ticks, .grain, .cover, .skip, .masthead,
-.filters, .cta-row, .watermark, form { display: none !important; }
-  /* !important, because the dark-mode block selects at higher specificity */
-  :root, .invert,
-  :root:not([data-theme="light"]), :root:not([data-theme="light"]) .invert,
-  :root[data-theme="dark"], :root[data-theme="dark"] .invert {
-    --paper: #fff !important; --paper-2: #fff !important; --sheet: #fff !important; --well: #f4f4f4 !important;
-    --ink: #111 !important; --ink-2: #333 !important; --ink-3: #666 !important;
-    --rule: #bbb !important; --rule-soft: #ddd !important; --grid: transparent !important;
-    --mark: #6B1E47 !important; --mark-soft: #f6eaf1 !important;
-    --brass: #85631F !important; --brass-soft: #f7f1e2 !important;
-  }
-  body { background: #fff; font-size: 10.5pt; }
-  .sheet { max-width: none; border: 0; }
-  section, footer { padding: 1.4cm 0 1cm; break-inside: avoid-page; background: #fff !important; }
-  .rise, .w > i, .cell, .dwg rect, .dwg text, .tb-cell, .index tbody tr, .rec-row,
-  .elev .bar, .elev .bar-now { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
-  h1 { font-size: 30pt; } h2 { font-size: 20pt; }
-  a[href^="http"]::after, a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; }
+/* The boards have no print styles. This is the one guarantee worth keeping from
+   the previous site: the page prints on white paper even from a dark OS or a
+   dark-mode visit. !important throughout, because the design sets these tokens
+   on .root and reasserts them under .root.dark. */
+.root, .root.dark {
+  --bg: #fff !important; --card: #fff !important; --sand: #f2f2f2 !important;
+  --blush: #f2f2f2 !important; --rose: #999 !important; --deep: #fff !important;
+  --ink: #111 !important; --soft: #444 !important; --line: #bbb !important;
+  --acc: #8c4a40 !important; --fill: #8c4a40 !important; --inv: #333 !important;
+  --mid: #8c4a40 !important; --err: #8c1f14 !important;
+  --glass: #fff !important; --glass2: #fff !important; --grid: transparent !important;
+  --shade: transparent !important;
+  color-scheme: light !important;
+}
+
+body, body:has(.root.dark) { background: #fff !important; }
+
+/* chrome that means nothing on paper */
+.tm, .sw, .rb, form, .tabs, .tg, .c, .dot, .ind, .tip { display: none !important; }
+
+/* nothing animates, nothing stays hidden mid-animation */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.ty { max-width: none !important; border-right: 0 !important; }
+.hd { position: static !important; }
+
+section, footer { break-inside: avoid-page; }
+
+a[href^="http"]::after, a[href^="mailto"]::after {
+  content: " (" attr(href) ")";
+  font-size: 9pt;
+  color: #444;
+}

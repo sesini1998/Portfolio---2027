@@ -5,3 +5,6 @@ playwright-report/
 src/cv/*.pdf
 .parts/
 src/.contact-test-*.html
+
+# deploy
+.vercel/

@@ -1,0 +1,1141 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T14:10:00Z"
+ },
+ "title": "Navodya Fernando portfolio, all designs",
+ "launch": {
+  "view": "canvas",
+  "page": "nude"
+ },
+ "pages": [
+  {
+   "id": "nude",
+   "name": "Nude (latest)"
+  },
+  {
+   "id": "dia",
+   "name": "Project diagrams"
+  },
+  {
+   "id": "night",
+   "name": "Nude, dark mode"
+  },
+  {
+   "id": "dia-night",
+   "name": "Project diagrams, dark mode"
+  },
+  {
+   "id": "magenta",
+   "name": "Magenta (first design)"
+  },
+  {
+   "id": "dark",
+   "name": "Dark and amber"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2866,
+   "title": "Home",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "Projects.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5113,
+   "title": "Projects",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "Skills.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 2593,
+   "title": "Skills",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "Experience.dc.html": {
+   "x": 0,
+   "y": 5253,
+   "w": 1440,
+   "h": 2380,
+   "title": "Experience",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "About.dc.html": {
+   "x": 1520,
+   "y": 5253,
+   "w": 1440,
+   "h": 1712,
+   "title": "About",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "Contact.dc.html": {
+   "x": 3040,
+   "y": 5253,
+   "w": 1440,
+   "h": 1124,
+   "title": "Contact",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "MobileHome.dc.html": {
+   "x": 4680,
+   "y": 0,
+   "w": 390,
+   "h": 3818,
+   "title": "Mobile home",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "MobileProjects.dc.html": {
+   "x": 5150,
+   "y": 0,
+   "w": 390,
+   "h": 7576,
+   "title": "Mobile projects",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "MobileExperience.dc.html": {
+   "x": 5620,
+   "y": 0,
+   "w": 390,
+   "h": 1941,
+   "title": "Mobile experience",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "MobileContact.dc.html": {
+   "x": 6090,
+   "y": 0,
+   "w": 390,
+   "h": 1452,
+   "title": "Mobile contact",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "Components.dc.html": {
+   "x": 3040,
+   "y": 6757,
+   "w": 1440,
+   "h": 2509,
+   "title": "UI components",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "DiaMedical.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5444,
+   "title": "Medical Center Administrative System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaMedical2.dc.html": {
+   "x": 0,
+   "y": 6023,
+   "w": 1440,
+   "h": 5493,
+   "title": "Medical Center Administrative System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaMedical.dc.html": {
+   "x": 0,
+   "y": 12066,
+   "w": 390,
+   "h": 4588,
+   "title": "Mobile, Medical Center Administrative System, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaMedical2.dc.html": {
+   "x": 0,
+   "y": 17123,
+   "w": 390,
+   "h": 4604,
+   "title": "Mobile, Medical Center Administrative System, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaElection.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5226,
+   "title": "Election Voting Management System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaElection2.dc.html": {
+   "x": 1520,
+   "y": 6023,
+   "w": 1440,
+   "h": 5613,
+   "title": "Election Voting Management System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaElection.dc.html": {
+   "x": 470,
+   "y": 12066,
+   "w": 390,
+   "h": 4373,
+   "title": "Mobile, Election Voting Management System, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaElection2.dc.html": {
+   "x": 470,
+   "y": 17123,
+   "w": 390,
+   "h": 4656,
+   "title": "Mobile, Election Voting Management System, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaTravel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5027,
+   "title": "Travel & Tour Website, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaTravel2.dc.html": {
+   "x": 3040,
+   "y": 6023,
+   "w": 1440,
+   "h": 5623,
+   "title": "Travel & Tour Website, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaTravel.dc.html": {
+   "x": 940,
+   "y": 12066,
+   "w": 390,
+   "h": 4222,
+   "title": "Mobile, Travel & Tour Website, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaTravel2.dc.html": {
+   "x": 940,
+   "y": 17123,
+   "w": 390,
+   "h": 4670,
+   "title": "Mobile, Travel & Tour Website, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaCoin.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 4258,
+   "title": "Coin Sorting System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaCoin2.dc.html": {
+   "x": 4560,
+   "y": 6023,
+   "w": 1440,
+   "h": 5525,
+   "title": "Coin Sorting System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaCoin.dc.html": {
+   "x": 1410,
+   "y": 12066,
+   "w": 390,
+   "h": 3577,
+   "title": "Mobile, Coin Sorting System, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaCoin2.dc.html": {
+   "x": 1410,
+   "y": 17123,
+   "w": 390,
+   "h": 4555,
+   "title": "Mobile, Coin Sorting System, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaBookstore.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 5763,
+   "title": "Online Bookstore Management System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaBookstore2.dc.html": {
+   "x": 6080,
+   "y": 6023,
+   "w": 1440,
+   "h": 5521,
+   "title": "Online Bookstore Management System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaBookstore.dc.html": {
+   "x": 1880,
+   "y": 12066,
+   "w": 390,
+   "h": 4797,
+   "title": "Mobile, Online Bookstore Management System, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaBookstore2.dc.html": {
+   "x": 1880,
+   "y": 17123,
+   "w": 390,
+   "h": 4584,
+   "title": "Mobile, Online Bookstore Management System, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaSocial.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 4195,
+   "title": "Social Media Analysis, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "DiaSocial2.dc.html": {
+   "x": 7600,
+   "y": 6023,
+   "w": 1440,
+   "h": 5228,
+   "title": "Social Media Analysis, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaSocial.dc.html": {
+   "x": 2350,
+   "y": 12066,
+   "w": 390,
+   "h": 3565,
+   "title": "Mobile, Social Media Analysis, structure",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "MobileDiaSocial2.dc.html": {
+   "x": 2350,
+   "y": 17123,
+   "w": 390,
+   "h": 4358,
+   "title": "Mobile, Social Media Analysis, behaviour",
+   "is_interactive": true,
+   "page": "dia"
+  },
+  "NightMain.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2866,
+   "title": "Home",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightProjects.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5113,
+   "title": "Projects",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightSkills.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 2593,
+   "title": "Skills",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightExperience.dc.html": {
+   "x": 0,
+   "y": 5253,
+   "w": 1440,
+   "h": 2380,
+   "title": "Experience",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightAbout.dc.html": {
+   "x": 1520,
+   "y": 5253,
+   "w": 1440,
+   "h": 1712,
+   "title": "About",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightContact.dc.html": {
+   "x": 3040,
+   "y": 5253,
+   "w": 1440,
+   "h": 1124,
+   "title": "Contact",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightMobileHome.dc.html": {
+   "x": 4680,
+   "y": 0,
+   "w": 390,
+   "h": 3818,
+   "title": "Mobile home",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightMobileProjects.dc.html": {
+   "x": 5150,
+   "y": 0,
+   "w": 390,
+   "h": 7576,
+   "title": "Mobile projects",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightMobileExperience.dc.html": {
+   "x": 5620,
+   "y": 0,
+   "w": 390,
+   "h": 1941,
+   "title": "Mobile experience",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightMobileContact.dc.html": {
+   "x": 6090,
+   "y": 0,
+   "w": 390,
+   "h": 1452,
+   "title": "Mobile contact",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightComponents.dc.html": {
+   "x": 3040,
+   "y": 6757,
+   "w": 1440,
+   "h": 2509,
+   "title": "UI components",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightDiaMedical.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5444,
+   "title": "Medical Center Administrative System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaMedical2.dc.html": {
+   "x": 0,
+   "y": 6023,
+   "w": 1440,
+   "h": 5493,
+   "title": "Medical Center Administrative System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaMedical.dc.html": {
+   "x": 0,
+   "y": 12066,
+   "w": 390,
+   "h": 4588,
+   "title": "Mobile, Medical Center Administrative System, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaMedical2.dc.html": {
+   "x": 0,
+   "y": 17123,
+   "w": 390,
+   "h": 4604,
+   "title": "Mobile, Medical Center Administrative System, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaElection.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5226,
+   "title": "Election Voting Management System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaElection2.dc.html": {
+   "x": 1520,
+   "y": 6023,
+   "w": 1440,
+   "h": 5613,
+   "title": "Election Voting Management System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaElection.dc.html": {
+   "x": 470,
+   "y": 12066,
+   "w": 390,
+   "h": 4373,
+   "title": "Mobile, Election Voting Management System, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaElection2.dc.html": {
+   "x": 470,
+   "y": 17123,
+   "w": 390,
+   "h": 4656,
+   "title": "Mobile, Election Voting Management System, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaTravel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5027,
+   "title": "Travel & Tour Website, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaTravel2.dc.html": {
+   "x": 3040,
+   "y": 6023,
+   "w": 1440,
+   "h": 5623,
+   "title": "Travel & Tour Website, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaTravel.dc.html": {
+   "x": 940,
+   "y": 12066,
+   "w": 390,
+   "h": 4222,
+   "title": "Mobile, Travel & Tour Website, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaTravel2.dc.html": {
+   "x": 940,
+   "y": 17123,
+   "w": 390,
+   "h": 4670,
+   "title": "Mobile, Travel & Tour Website, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaCoin.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 4258,
+   "title": "Coin Sorting System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaCoin2.dc.html": {
+   "x": 4560,
+   "y": 6023,
+   "w": 1440,
+   "h": 5525,
+   "title": "Coin Sorting System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaCoin.dc.html": {
+   "x": 1410,
+   "y": 12066,
+   "w": 390,
+   "h": 3577,
+   "title": "Mobile, Coin Sorting System, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaCoin2.dc.html": {
+   "x": 1410,
+   "y": 17123,
+   "w": 390,
+   "h": 4555,
+   "title": "Mobile, Coin Sorting System, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaBookstore.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 5763,
+   "title": "Online Bookstore Management System, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaBookstore2.dc.html": {
+   "x": 6080,
+   "y": 6023,
+   "w": 1440,
+   "h": 5521,
+   "title": "Online Bookstore Management System, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaBookstore.dc.html": {
+   "x": 1880,
+   "y": 12066,
+   "w": 390,
+   "h": 4797,
+   "title": "Mobile, Online Bookstore Management System, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaBookstore2.dc.html": {
+   "x": 1880,
+   "y": 17123,
+   "w": 390,
+   "h": 4584,
+   "title": "Mobile, Online Bookstore Management System, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaSocial.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 4195,
+   "title": "Social Media Analysis, structure",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightDiaSocial2.dc.html": {
+   "x": 7600,
+   "y": 6023,
+   "w": 1440,
+   "h": 5228,
+   "title": "Social Media Analysis, behaviour",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaSocial.dc.html": {
+   "x": 2350,
+   "y": 12066,
+   "w": 390,
+   "h": 3565,
+   "title": "Mobile, Social Media Analysis, structure",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "NightMobileDiaSocial2.dc.html": {
+   "x": 2350,
+   "y": 17123,
+   "w": 390,
+   "h": 4358,
+   "title": "Mobile, Social Media Analysis, behaviour",
+   "is_interactive": true,
+   "page": "dia-night"
+  },
+  "MagentaHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Home",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaExpertise.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 921,
+   "title": "Expertise",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaSkills.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Skills",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaEducation.dc.html": {
+   "x": 0,
+   "y": 1041,
+   "w": 1440,
+   "h": 900,
+   "title": "Education",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaBlog.dc.html": {
+   "x": 1520,
+   "y": 1041,
+   "w": 1440,
+   "h": 965,
+   "title": "Blog",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaContact.dc.html": {
+   "x": 3040,
+   "y": 1041,
+   "w": 1440,
+   "h": 900,
+   "title": "Contact",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaProjects.dc.html": {
+   "x": 0,
+   "y": 2310,
+   "w": 1440,
+   "h": 1737,
+   "title": "Projects",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaResume.dc.html": {
+   "x": 1520,
+   "y": 2310,
+   "w": 1440,
+   "h": 2252,
+   "title": "Work experience",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaMobileHome.dc.html": {
+   "x": 3040,
+   "y": 2310,
+   "w": 390,
+   "h": 1007,
+   "title": "Mobile home",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaMobileResume.dc.html": {
+   "x": 4920,
+   "y": 2310,
+   "w": 390,
+   "h": 3075,
+   "title": "Mobile experience",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaMobileProjects.dc.html": {
+   "x": 4450,
+   "y": 2310,
+   "w": 390,
+   "h": 2584,
+   "title": "Mobile projects",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaMobileSkills.dc.html": {
+   "x": 3510,
+   "y": 2310,
+   "w": 390,
+   "h": 887,
+   "title": "Mobile skills",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "MagentaMobileContact.dc.html": {
+   "x": 3980,
+   "y": 2310,
+   "w": 390,
+   "h": 1081,
+   "title": "Mobile contact",
+   "is_interactive": true,
+   "page": "magenta"
+  },
+  "DarkHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Home",
+   "page": "dark"
+  },
+  "DarkExpertise.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Expertise",
+   "page": "dark"
+  },
+  "DarkProjects.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Projects",
+   "page": "dark"
+  },
+  "DarkFireFox.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "More projects",
+   "page": "dark"
+  },
+  "DarkCareer.dc.html": {
+   "x": 1520,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Career map",
+   "page": "dark"
+  },
+  "DarkSkills.dc.html": {
+   "x": 3040,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Skills",
+   "page": "dark"
+  },
+  "DarkBlog.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1440,
+   "h": 900,
+   "title": "Blog",
+   "page": "dark"
+  },
+  "DarkContact.dc.html": {
+   "x": 1520,
+   "y": 2040,
+   "w": 1440,
+   "h": 900,
+   "title": "Contact",
+   "page": "dark"
+  },
+  "DarkMobileHome.dc.html": {
+   "x": 4680,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile home",
+   "page": "dark"
+  },
+  "DarkMobileProjects.dc.html": {
+   "x": 5150,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile projects",
+   "page": "dark"
+  },
+  "DarkMobileCareer.dc.html": {
+   "x": 4680,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile career map",
+   "page": "dark"
+  },
+  "DarkMobileContact.dc.html": {
+   "x": 5150,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile contact",
+   "page": "dark"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Projects.dc.html",
+  "Skills.dc.html",
+  "Experience.dc.html",
+  "About.dc.html",
+  "Contact.dc.html",
+  "MobileHome.dc.html",
+  "MobileProjects.dc.html",
+  "MobileExperience.dc.html",
+  "MobileContact.dc.html",
+  "Components.dc.html",
+  "DiaMedical.dc.html",
+  "DiaMedical2.dc.html",
+  "MobileDiaMedical.dc.html",
+  "MobileDiaMedical2.dc.html",
+  "DiaElection.dc.html",
+  "DiaElection2.dc.html",
+  "MobileDiaElection.dc.html",
+  "MobileDiaElection2.dc.html",
+  "DiaTravel.dc.html",
+  "DiaTravel2.dc.html",
+  "MobileDiaTravel.dc.html",
+  "MobileDiaTravel2.dc.html",
+  "DiaCoin.dc.html",
+  "DiaCoin2.dc.html",
+  "MobileDiaCoin.dc.html",
+  "MobileDiaCoin2.dc.html",
+  "DiaBookstore.dc.html",
+  "DiaBookstore2.dc.html",
+  "MobileDiaBookstore.dc.html",
+  "MobileDiaBookstore2.dc.html",
+  "DiaSocial.dc.html",
+  "DiaSocial2.dc.html",
+  "MobileDiaSocial.dc.html",
+  "MobileDiaSocial2.dc.html",
+  "NightMain.dc.html",
+  "NightProjects.dc.html",
+  "NightSkills.dc.html",
+  "NightExperience.dc.html",
+  "NightAbout.dc.html",
+  "NightContact.dc.html",
+  "NightMobileHome.dc.html",
+  "NightMobileProjects.dc.html",
+  "NightMobileExperience.dc.html",
+  "NightMobileContact.dc.html",
+  "NightComponents.dc.html",
+  "NightDiaMedical.dc.html",
+  "NightDiaMedical2.dc.html",
+  "NightMobileDiaMedical.dc.html",
+  "NightMobileDiaMedical2.dc.html",
+  "NightDiaElection.dc.html",
+  "NightDiaElection2.dc.html",
+  "NightMobileDiaElection.dc.html",
+  "NightMobileDiaElection2.dc.html",
+  "NightDiaTravel.dc.html",
+  "NightDiaTravel2.dc.html",
+  "NightMobileDiaTravel.dc.html",
+  "NightMobileDiaTravel2.dc.html",
+  "NightDiaCoin.dc.html",
+  "NightDiaCoin2.dc.html",
+  "NightMobileDiaCoin.dc.html",
+  "NightMobileDiaCoin2.dc.html",
+  "NightDiaBookstore.dc.html",
+  "NightDiaBookstore2.dc.html",
+  "NightMobileDiaBookstore.dc.html",
+  "NightMobileDiaBookstore2.dc.html",
+  "NightDiaSocial.dc.html",
+  "NightDiaSocial2.dc.html",
+  "NightMobileDiaSocial.dc.html",
+  "NightMobileDiaSocial2.dc.html",
+  "MagentaHome.dc.html",
+  "MagentaExpertise.dc.html",
+  "MagentaSkills.dc.html",
+  "MagentaEducation.dc.html",
+  "MagentaBlog.dc.html",
+  "MagentaContact.dc.html",
+  "MagentaProjects.dc.html",
+  "MagentaResume.dc.html",
+  "MagentaMobileHome.dc.html",
+  "MagentaMobileResume.dc.html",
+  "MagentaMobileProjects.dc.html",
+  "MagentaMobileSkills.dc.html",
+  "MagentaMobileContact.dc.html",
+  "DarkHome.dc.html",
+  "DarkExpertise.dc.html",
+  "DarkProjects.dc.html",
+  "DarkFireFox.dc.html",
+  "DarkCareer.dc.html",
+  "DarkSkills.dc.html",
+  "DarkBlog.dc.html",
+  "DarkContact.dc.html",
+  "DarkMobileHome.dc.html",
+  "DarkMobileProjects.dc.html",
+  "DarkMobileCareer.dc.html",
+  "DarkMobileContact.dc.html"
+ ],
+ "notes": {
+  "desk": {
+   "x": 0,
+   "y": -250,
+   "text": "Desktop screens",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "nude"
+  },
+  "phone": {
+   "x": 4680,
+   "y": -250,
+   "text": "Mobile screens",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "nude"
+  },
+  "kit": {
+   "x": 3040,
+   "y": 6507,
+   "text": "Component kit",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "nude"
+  },
+  "dd": {
+   "x": 0,
+   "y": -250,
+   "text": "Personal and university project diagrams",
+   "kind": "title1",
+   "maxW": 3000,
+   "page": "dia"
+  },
+  "dm": {
+   "x": 0,
+   "y": 11816,
+   "text": "Mobile",
+   "kind": "title1",
+   "maxW": 1200,
+   "page": "dia"
+  },
+  "n-desk": {
+   "x": 0,
+   "y": -250,
+   "text": "Desktop screens",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "night"
+  },
+  "n-phone": {
+   "x": 4680,
+   "y": -250,
+   "text": "Mobile screens",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "night"
+  },
+  "n-kit": {
+   "x": 3040,
+   "y": 6507,
+   "text": "Component kit",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "night"
+  },
+  "n-dd": {
+   "x": 0,
+   "y": -250,
+   "text": "Personal and university project diagrams",
+   "kind": "title1",
+   "maxW": 3000,
+   "page": "dia-night"
+  },
+  "n-dm": {
+   "x": 0,
+   "y": 11816,
+   "text": "Mobile",
+   "kind": "title1",
+   "maxW": 1200,
+   "page": "dia-night"
+  },
+  "m-desk": {
+   "x": 0,
+   "y": -250,
+   "text": "Desktop screens",
+   "kind": "title1",
+   "maxW": 2200,
+   "page": "magenta"
+  },
+  "m-phone": {
+   "x": 3040,
+   "y": 2060,
+   "text": "Mobile screens",
+   "kind": "title1",
+   "maxW": 2200,
+   "page": "magenta"
+  },
+  "d-desk": {
+   "x": 0,
+   "y": -250,
+   "text": "Desktop screens",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "dark"
+  },
+  "d-phone": {
+   "x": 4680,
+   "y": -250,
+   "text": "Mobile screens",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "dark"
+  }
+ },
+ "designSystems": []
+}

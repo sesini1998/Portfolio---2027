@@ -30,3 +30,21 @@ export function contrast(fg, bg) {
   const b = luminance(parseRgb(bg));
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+/** The six ported pages, board order. */
+export const PAGES = [
+  'index.html', 'projects.html', 'experience.html',
+  'skills.html', 'about.html', 'contact.html',
+];
+
+/** Widths the design has to survive without a horizontal page scrollbar. */
+export const WIDTHS = [360, 480, 768, 1024, 1440];
+
+/** Go to a page and wait until it is actually measurable: webfonts resolved and
+ *  the deferred theme script has run. Without this, parallel runs race the
+ *  Google Fonts request and measure the fallback metrics. */
+export async function open(page, rel) {
+  await page.goto(fileUrl(`src/${rel}`));
+  await page.waitForFunction(() => document.querySelector('.root') !== null);
+  await page.evaluate(() => document.fonts.ready);
+}

@@ -1,17 +1,23 @@
 import { test, expect } from '@playwright/test';
-import { fileUrl } from './helpers.js';
+import { fileUrl, trackErrors, PAGES } from './helpers.js';
 
-test('the document has all eleven sheets and the right title', async ({ page }) => {
-  await page.goto(fileUrl('src/index.html'));
-  await expect(page.locator('section')).toHaveCount(11);
-  await expect(page).toHaveTitle(/Navodya Fernando/);
-});
+for (const page_ of PAGES) {
+  test(`${page_} loads clean`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(fileUrl(`src/${page_}`));
+    await expect(page).toHaveTitle(/Navodya Fernando/);
+    await expect(page.locator('.root')).toHaveCount(1);
+    await expect(page.locator('header .nl')).toHaveCount(5);
+    expect(errors).toEqual([]);
+  });
+}
 
-test('every sheet the register links to exists in the document', async ({ page }) => {
-  await page.goto(fileUrl('src/index.html'));
-  const ids = await page.locator('section[id], footer[id]').evaluateAll((n) => n.map((e) => e.id));
-  expect(ids).toEqual(expect.arrayContaining([
-    'register', 'top', 'expertise', 'work', 'lms', 'spell',
-    'firefox', 'record', 'skills', 'index', 'writing', 'contact',
-  ]));
+test('every internal link points at a page that exists', async ({ page }) => {
+  for (const p of PAGES) {
+    await page.goto(fileUrl(`src/${p}`));
+    const hrefs = await page.locator('a[href]').evaluateAll((as) => as
+      .map((a) => a.getAttribute('href'))
+      .filter((h) => h && !/^(https?:|mailto:|tel:|#)/.test(h)));
+    for (const h of new Set(hrefs)) expect(PAGES, `${p} links to ${h}`).toContain(h);
+  }
 });

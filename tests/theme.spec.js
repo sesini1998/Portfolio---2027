@@ -1,59 +1,53 @@
 import { test, expect } from '@playwright/test';
-import { fileUrl, contrast, parseRgb } from './helpers.js';
+import { fileUrl, open, contrast, PAGES } from './helpers.js';
 
-const CASES = [
-  ['light',         'light', null],
-  ['dark-system',   'dark',  null],    // the un-stamped default: the classic bug
-  ['dark-stamped',  'dark',  'dark'],
-  ['light-stamped', 'dark',  'light'], // an explicit light choice beats a dark OS
-  ['dark-on-light-os', 'light', 'dark'],
-];
+const bodyText = (page) => page.evaluate(() => {
+  const root = document.querySelector('.root');
+  const s = getComputedStyle(root);
+  return { fg: s.color, bg: getComputedStyle(document.body).backgroundColor };
+});
 
-for (const [name, colorScheme, stamp] of CASES) {
-  test(`body ink reads against its own ground in ${name}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
+test('the toggle flips the theme, stores it and announces it', async ({ page }) => {
+  await page.goto(fileUrl('src/index.html'));
+  await expect(page.locator('.root')).toHaveClass('root');
+  await page.locator('button.tm').click();
+  await expect(page.locator('.root')).toHaveClass('root dark');
+  await expect(page.locator('button.tm')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('nf-theme'))).toBe('dark');
+});
+
+test('the choice survives a reload and follows across pages', async ({ page }) => {
+  await page.goto(fileUrl('src/index.html'));
+  await page.locator('button.tm').click();
+  await page.reload();
+  await expect(page.locator('.root')).toHaveClass('root dark');
+  for (const p of PAGES) {
+    await page.goto(fileUrl(`src/${p}`));
+    await expect(page.locator('.root'), p).toHaveClass('root dark');
+  }
+});
+
+for (const dark of [false, true]) {
+  test(`body text stays legible in ${dark ? 'dark' : 'light'}`, async ({ page }) => {
     await page.goto(fileUrl('src/index.html'));
-    if (stamp) await page.evaluate((s) => { document.documentElement.dataset.theme = s; }, stamp);
-
-    const { fg, bg } = await page.evaluate(() => {
-      const cs = getComputedStyle(document.body);
-      return { fg: cs.color, bg: cs.backgroundColor };
-    });
-    expect(bg, 'body must paint its own ground, never inherit the host').not.toBe('rgba(0, 0, 0, 0)');
-    expect(parseRgb(bg)).toHaveLength(3);
-    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  test(`an inverted slab reads against its own ground in ${name}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    await page.goto(fileUrl('src/index.html'));
-    if (stamp) await page.evaluate((s) => { document.documentElement.dataset.theme = s; }, stamp);
-
-    const { fg, bg, mark } = await page.locator('section.invert').first().evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return {
-        fg: cs.getPropertyValue('--ink').trim(),
-        bg: cs.getPropertyValue('--paper').trim(),
-        mark: cs.getPropertyValue('--mark').trim(),
-      };
-    });
-    const hex = (h) => {
-      const v = h.replace('#', '');
-      return `rgb(${parseInt(v.slice(0, 2), 16)}, ${parseInt(v.slice(2, 4), 16)}, ${parseInt(v.slice(4, 6), 16)})`;
-    };
-    expect(contrast(hex(fg), hex(bg))).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(hex(mark), hex(bg)), 'the accent must stay legible on the slab').toBeGreaterThanOrEqual(3);
+    if (dark) await page.locator('button.tm').click();
+    for (const p of PAGES) {
+      await open(page, p);
+      // the theme is applied by a deferred script; do not read colours before it
+      await page.waitForFunction((want) =>
+        document.querySelector('.root').classList.contains('dark') === want, dark);
+      const { fg, bg } = await bodyText(page);
+      expect(contrast(fg, bg), `${p} in ${dark ? 'dark' : 'light'}`).toBeGreaterThan(4.5);
+    }
   });
 }
 
-test('the inverted slab is the opposite ground from the page in every state', async ({ page }) => {
-  for (const [name, colorScheme] of [['light', 'light'], ['dark', 'dark']]) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto(fileUrl('src/index.html'));
-    const [pagePaper, slabPaper] = await page.evaluate(() => [
-      getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
-      getComputedStyle(document.querySelector('section.invert')).getPropertyValue('--paper').trim(),
-    ]);
-    expect(slabPaper, `${name}: slab must not share the page ground`).not.toBe(pagePaper);
-  }
+test('the page paints dark before first paint, with no flash of light', async ({ page }) => {
+  await page.goto(fileUrl('src/index.html'));
+  await page.evaluate(() => localStorage.setItem('nf-theme', 'dark'));
+  // the class must already be right when the parser reaches the next element,
+  // i.e. before any stylesheet-driven paint of the page body
+  await page.goto(fileUrl('src/projects.html'));
+  const early = await page.evaluate(() => document.querySelector('.root').className);
+  expect(early).toBe('root dark');
 });

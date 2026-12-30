@@ -6,8 +6,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "playwright test",
-    "start": "serve src -l 3000"
+    "port": "node tools/port.mjs",
+    "start": "serve src -l 3000",
+    "test": "playwright test"
   },
   "keywords": [],
   "author": "",

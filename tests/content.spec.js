@@ -1,41 +1,47 @@
+// What the design actually claims. These catch a port that silently drops or
+// garbles content — above all the UTF-8 corruption Windows tooling causes.
 import { test, expect } from '@playwright/test';
-import { fileUrl } from './helpers.js';
+import { readFileSync } from 'node:fs';
+import { fileUrl, PAGES } from './helpers.js';
 
-test.beforeEach(async ({ page }) => { await page.goto(fileUrl('src/index.html')); });
-
-test('every in-page anchor resolves to an element', async ({ page }) => {
-  const broken = await page.evaluate(() =>
-    [...document.querySelectorAll('a[href^="#"]')]
-      .map((a) => a.getAttribute('href'))
-      .filter((h) => h.length > 1 && !document.querySelector(h)));
-  expect(broken).toEqual([]);
+test('the home page leads with the name and the role', async ({ page }) => {
+  await page.goto(fileUrl('src/index.html'));
+  await expect(page.locator('h1')).toContainText('Navodya');
+  await expect(page.locator('h1')).toContainText('Fernando');
+  await expect(page.locator('.root')).toContainText('Software Engineer');
+  await expect(page.locator('.root')).toContainText('Dubai');
 });
 
-test('the register links to twelve distinct sheets', async ({ page }) => {
-  const hrefs = await page.locator('.register .ti a')
-    .evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-  expect(hrefs).toHaveLength(12);
-  expect(new Set(hrefs).size).toBe(12);
-});
-
-test('the undergraduate line is gone and fourteen TO SUPPLY cells remain', async ({ page }) => {
-  await expect(page.locator('body')).not.toContainText('undergraduate');
-  await expect(page.locator('.tosupply')).toHaveCount(14);
-});
-
-test('the index lists all fourteen projects, four of which have their own sheet', async ({ page }) => {
-  await expect(page.locator('.index tbody tr[data-domain]')).toHaveCount(14);
-  await expect(page.locator('.case-head')).toHaveCount(4);
-  // the four with a sheet cross-reference it from the Ref column
-  await expect(page.locator('.index tbody .no a')).toHaveCount(4);
-  for (const href of ['#work', '#lms', '#spell', '#firefox']) {
-    await expect(page.locator(`.index tbody .no a[href="${href}"]`)).toHaveCount(1);
+test('the real profile links are in place, not placeholders', async ({ page }) => {
+  await page.goto(fileUrl('src/index.html'));
+  for (const href of [
+    'https://www.linkedin.com/in/sesini/',
+    'https://github.com/sesini1998',
+    'https://medium.com/@navodyaaluthdurage',
+  ]) {
+    await expect(page.locator(`a[href="${href}"]`).first(), href).toHaveCount(1);
   }
 });
 
-test('the four regulators and the forty per cent survived the port', async ({ page }) => {
-  for (const t of ['GCAA', 'EASA', 'FAA', 'CAAC']) {
-    await expect(page.locator('#lms')).toContainText(t);
+test('all thirteen projects are on the projects page', async ({ page }) => {
+  await page.goto(fileUrl('src/projects.html'));
+  await expect(page.locator('article.pc, article[data-when^="ps"]')).toHaveCount(13);
+  for (const name of ['DocuTrack', 'UUDS Learning (LMS)', 'TalentCore', 'Travelogue', 'FireFox Plus']) {
+    await expect(page.locator('article').filter({ hasText: name }).first(), name).toHaveCount(1);
   }
-  await expect(page.locator('#firefox')).toContainText('operational efficiency');
+});
+
+test('the skills page cross-references skills to projects', async ({ page }) => {
+  await page.goto(fileUrl('src/skills.html'));
+  await expect(page.locator('button.k')).toHaveCount(45);
+});
+
+test('text survived the port with its punctuation intact', () => {
+  // Windows PowerShell reads BOM-less UTF-8 as ANSI; a round trip through it
+  // turns every curly quote into mojibake. This is the tripwire.
+  for (const p of PAGES) {
+    const src = readFileSync(`src/${p}`, 'utf8');
+    expect(src, `${p} has mojibake`).not.toMatch(/Ã‚|Ã¢â‚¬|â€™|â€“|Â©/);
+  }
+  expect(readFileSync('src/index.html', 'utf8')).toContain('Hello, I’m');
 });
