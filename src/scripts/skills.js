@@ -1,6 +1,7 @@
 // The Skills board's one interaction: picking a skill fills the side panel with
 // the projects that used it. The panel's first rendered row is cloned as the
-// template, so the markup stays the board's own.
+// template, so the markup stays the board's own. A pick is either a honeycomb
+// tile (.hx, name inside a span) or a plain chip (.c), so only 'on' is toggled.
 (function () {
   'use strict';
   var blob = document.getElementById('page-data');
@@ -8,7 +9,7 @@
   var map = JSON.parse(blob.textContent).map;
 
   var panel = document.querySelector('.root div[aria-live="polite"]');
-  var chips = document.querySelectorAll('button.k[data-act^="g"]');
+  var chips = document.querySelectorAll('button[data-act^="g"]');
   if (!panel || !chips.length) return;
 
   var lines = panel.querySelectorAll('p');
@@ -31,13 +32,13 @@
       panel.appendChild(n);
     });
     Array.prototype.forEach.call(chips, function (c) {
-      var on = c.textContent === name;
-      c.className = on ? 'k on' : 'k';
+      var on = c.textContent.trim() === name;
+      c.classList.toggle('on', on);
       c.setAttribute('aria-pressed', String(on));
     });
   }
 
   Array.prototype.forEach.call(chips, function (c) {
-    c.addEventListener('click', function () { show(c.textContent); });
+    c.addEventListener('click', function () { show(c.textContent.trim()); });
   });
 })();

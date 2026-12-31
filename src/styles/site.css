@@ -22,6 +22,16 @@
    past a margin wide enough that the dots still show in full. */
 .orb { overflow: clip; overflow-clip-margin: 14px; }
 
+/* The honeycomb tiles bob forever and the theme fades on every colour. Neither
+   is in the boards' stylesheet as an opt-out, and a page has to offer one. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 /* Tooltips open to the right of their icon. The design ships .tip.r for the
    ones at a right edge, but the board does not put it on the last icon. */
 footer .ht:last-of-type .tip { left: auto; right: 0; }

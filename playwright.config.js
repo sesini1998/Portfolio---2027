@@ -5,6 +5,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,          // four Chromium instances starve this machine and time out
   reporter: 'list',
-  use: { trace: 'off' },
+  // the design animates forever (bobbing tiles, .4s theme fades); without this
+  // a click waits for stability that never comes and colour reads race the fade
+  use: { trace: 'off', reducedMotion: 'reduce' },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
 });

@@ -33,7 +33,9 @@ test('all thirteen projects are on the projects page', async ({ page }) => {
 
 test('the skills page cross-references skills to projects', async ({ page }) => {
   await page.goto(fileUrl('src/skills.html'));
-  await expect(page.locator('button.k')).toHaveCount(45);
+  await expect(page.locator('button[data-act^="g"]')).toHaveCount(45);
+  // 33 of them are the honeycomb tiles, the rest plain chips
+  await expect(page.locator('button.hx')).toHaveCount(33);
 });
 
 test('text survived the port with its punctuation intact', () => {

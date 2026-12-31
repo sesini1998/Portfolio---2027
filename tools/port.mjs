@@ -49,13 +49,14 @@ const PROBES = {
     Object.assign(inst.state, { f: 'All', q: '' });
     return { facets, mine };
   },
-  Skills(inst, template) {
-    const names = [...template.matchAll(/onClick="\{\{g\d+\}\}">([^<]*)</g)].map((m) => m[1]);
+  Skills(inst) {
+    // Driven through the board's own pick handlers, so the names come from the
+    // logic and not from the markup around them.
     const map = {};
-    for (const n of names) {
-      inst.state.s = n;
+    for (let i = 0; inst.vals()['g' + i]; i++) {
+      inst.vals()['g' + i]();
       const v = inst.vals();
-      map[n] = { count: v.count, items: v.items };
+      map[v.name] = { count: v.count, items: v.items };
     }
     return { map };
   },

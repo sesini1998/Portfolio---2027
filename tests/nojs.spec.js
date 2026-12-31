@@ -26,6 +26,6 @@ test('the projects page shows every project, unfiltered, with no JS', async ({ p
 test('the skills panel shows a real answer with no JS', async ({ page }) => {
   await page.goto(fileUrl('src/skills.html'));
   const panel = page.locator('.root div[aria-live="polite"]');
-  await expect(panel.locator('p').first()).toHaveText('PostgreSQL');
-  await expect(panel.locator('div.up')).toHaveCount(2);
+  await expect(panel.locator('p').first()).toHaveText('ReactJS');
+  await expect(panel.locator('div.up')).toHaveCount(4);
 });

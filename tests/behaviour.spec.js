@@ -79,14 +79,14 @@ test.describe('skills', () => {
   test('picking a skill refills the panel with the projects that used it', async ({ page }) => {
     await page.goto(fileUrl('src/skills.html'));
     const panel = page.locator('.root div[aria-live="polite"]');
-    await expect(panel.locator('p').first()).toHaveText('PostgreSQL');
+    await expect(panel.locator('p').first()).toHaveText('ReactJS');
     await page.getByRole('button', { name: 'JWT', exact: true }).click();
     await expect(panel.locator('p').first()).toHaveText('JWT');
     await expect(panel.locator('p').nth(1)).toHaveText('Used in 6 projects');
     await expect(panel.locator('div.up')).toHaveCount(6);
     await expect(page.getByRole('button', { name: 'JWT', exact: true }))
       .toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('button.k[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('button[data-act^="g"][aria-pressed="true"]')).toHaveCount(1);
   });
 });
 

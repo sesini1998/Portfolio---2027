@@ -60,7 +60,7 @@
    "x": 3040,
    "y": 0,
    "w": 1440,
-   "h": 2593,
+   "h": 2573,
    "title": "Skills",
    "expand": "fill",
    "is_interactive": true,
@@ -100,7 +100,7 @@
    "x": 4680,
    "y": 0,
    "w": 390,
-   "h": 3818,
+   "h": 3930,
    "title": "Mobile home",
    "is_interactive": true,
    "page": "nude"
@@ -109,25 +109,34 @@
    "x": 5150,
    "y": 0,
    "w": 390,
-   "h": 7576,
+   "h": 7610,
    "title": "Mobile projects",
    "is_interactive": true,
    "page": "nude"
   },
-  "MobileExperience.dc.html": {
+  "MobileSkills.dc.html": {
    "x": 5620,
    "y": 0,
    "w": 390,
-   "h": 1941,
+   "h": 5324,
+   "title": "Mobile skills",
+   "is_interactive": true,
+   "page": "nude"
+  },
+  "MobileExperience.dc.html": {
+   "x": 6090,
+   "y": 0,
+   "w": 390,
+   "h": 1975,
    "title": "Mobile experience",
    "is_interactive": true,
    "page": "nude"
   },
   "MobileContact.dc.html": {
-   "x": 6090,
+   "x": 6560,
    "y": 0,
    "w": 390,
-   "h": 1452,
+   "h": 1486,
    "title": "Mobile contact",
    "is_interactive": true,
    "page": "nude"
@@ -166,16 +175,16 @@
    "x": 0,
    "y": 12066,
    "w": 390,
-   "h": 4588,
+   "h": 4622,
    "title": "Mobile, Medical Center Administrative System, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaMedical2.dc.html": {
    "x": 0,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4604,
+   "h": 4638,
    "title": "Mobile, Medical Center Administrative System, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -204,16 +213,16 @@
    "x": 470,
    "y": 12066,
    "w": 390,
-   "h": 4373,
+   "h": 4407,
    "title": "Mobile, Election Voting Management System, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaElection2.dc.html": {
    "x": 470,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4656,
+   "h": 4690,
    "title": "Mobile, Election Voting Management System, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -242,16 +251,16 @@
    "x": 940,
    "y": 12066,
    "w": 390,
-   "h": 4222,
+   "h": 4256,
    "title": "Mobile, Travel & Tour Website, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaTravel2.dc.html": {
    "x": 940,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4670,
+   "h": 4704,
    "title": "Mobile, Travel & Tour Website, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -280,16 +289,16 @@
    "x": 1410,
    "y": 12066,
    "w": 390,
-   "h": 3577,
+   "h": 3611,
    "title": "Mobile, Coin Sorting System, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaCoin2.dc.html": {
    "x": 1410,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4555,
+   "h": 4589,
    "title": "Mobile, Coin Sorting System, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -318,16 +327,16 @@
    "x": 1880,
    "y": 12066,
    "w": 390,
-   "h": 4797,
+   "h": 4831,
    "title": "Mobile, Online Bookstore Management System, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaBookstore2.dc.html": {
    "x": 1880,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4584,
+   "h": 4618,
    "title": "Mobile, Online Bookstore Management System, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -356,16 +365,16 @@
    "x": 2350,
    "y": 12066,
    "w": 390,
-   "h": 3565,
+   "h": 3599,
    "title": "Mobile, Social Media Analysis, structure",
    "is_interactive": true,
    "page": "dia"
   },
   "MobileDiaSocial2.dc.html": {
    "x": 2350,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4358,
+   "h": 4392,
    "title": "Mobile, Social Media Analysis, behaviour",
    "is_interactive": true,
    "page": "dia"
@@ -394,7 +403,7 @@
    "x": 3040,
    "y": 0,
    "w": 1440,
-   "h": 2593,
+   "h": 2573,
    "title": "Skills",
    "expand": "fill",
    "is_interactive": true,
@@ -434,7 +443,7 @@
    "x": 4680,
    "y": 0,
    "w": 390,
-   "h": 3818,
+   "h": 3930,
    "title": "Mobile home",
    "is_interactive": true,
    "page": "night"
@@ -443,25 +452,34 @@
    "x": 5150,
    "y": 0,
    "w": 390,
-   "h": 7576,
+   "h": 7610,
    "title": "Mobile projects",
    "is_interactive": true,
    "page": "night"
   },
-  "NightMobileExperience.dc.html": {
+  "NightMobileSkills.dc.html": {
    "x": 5620,
    "y": 0,
    "w": 390,
-   "h": 1941,
+   "h": 5324,
+   "title": "Mobile skills",
+   "is_interactive": true,
+   "page": "night"
+  },
+  "NightMobileExperience.dc.html": {
+   "x": 6090,
+   "y": 0,
+   "w": 390,
+   "h": 1975,
    "title": "Mobile experience",
    "is_interactive": true,
    "page": "night"
   },
   "NightMobileContact.dc.html": {
-   "x": 6090,
+   "x": 6560,
    "y": 0,
    "w": 390,
-   "h": 1452,
+   "h": 1486,
    "title": "Mobile contact",
    "is_interactive": true,
    "page": "night"
@@ -500,16 +518,16 @@
    "x": 0,
    "y": 12066,
    "w": 390,
-   "h": 4588,
+   "h": 4622,
    "title": "Mobile, Medical Center Administrative System, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaMedical2.dc.html": {
    "x": 0,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4604,
+   "h": 4638,
    "title": "Mobile, Medical Center Administrative System, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -538,16 +556,16 @@
    "x": 470,
    "y": 12066,
    "w": 390,
-   "h": 4373,
+   "h": 4407,
    "title": "Mobile, Election Voting Management System, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaElection2.dc.html": {
    "x": 470,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4656,
+   "h": 4690,
    "title": "Mobile, Election Voting Management System, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -576,16 +594,16 @@
    "x": 940,
    "y": 12066,
    "w": 390,
-   "h": 4222,
+   "h": 4256,
    "title": "Mobile, Travel & Tour Website, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaTravel2.dc.html": {
    "x": 940,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4670,
+   "h": 4704,
    "title": "Mobile, Travel & Tour Website, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -614,16 +632,16 @@
    "x": 1410,
    "y": 12066,
    "w": 390,
-   "h": 3577,
+   "h": 3611,
    "title": "Mobile, Coin Sorting System, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaCoin2.dc.html": {
    "x": 1410,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4555,
+   "h": 4589,
    "title": "Mobile, Coin Sorting System, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -652,16 +670,16 @@
    "x": 1880,
    "y": 12066,
    "w": 390,
-   "h": 4797,
+   "h": 4831,
    "title": "Mobile, Online Bookstore Management System, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaBookstore2.dc.html": {
    "x": 1880,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4584,
+   "h": 4618,
    "title": "Mobile, Online Bookstore Management System, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -690,16 +708,16 @@
    "x": 2350,
    "y": 12066,
    "w": 390,
-   "h": 3565,
+   "h": 3599,
    "title": "Mobile, Social Media Analysis, structure",
    "is_interactive": true,
    "page": "dia-night"
   },
   "NightMobileDiaSocial2.dc.html": {
    "x": 2350,
-   "y": 17123,
+   "y": 17157,
    "w": 390,
-   "h": 4358,
+   "h": 4392,
    "title": "Mobile, Social Media Analysis, behaviour",
    "is_interactive": true,
    "page": "dia-night"
@@ -935,6 +953,7 @@
   "Contact.dc.html",
   "MobileHome.dc.html",
   "MobileProjects.dc.html",
+  "MobileSkills.dc.html",
   "MobileExperience.dc.html",
   "MobileContact.dc.html",
   "Components.dc.html",
@@ -970,6 +989,7 @@
   "NightContact.dc.html",
   "NightMobileHome.dc.html",
   "NightMobileProjects.dc.html",
+  "NightMobileSkills.dc.html",
   "NightMobileExperience.dc.html",
   "NightMobileContact.dc.html",
   "NightComponents.dc.html",
