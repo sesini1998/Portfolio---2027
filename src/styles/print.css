@@ -16,7 +16,8 @@
 body, body:has(.root.dark) { background: #fff !important; }
 
 /* chrome that means nothing on paper */
-.tm, .sw, .rb, form, .tabs, .tg, .c, .dot, .ind, .tip { display: none !important; }
+.tm, .sw, .rb, form, .tabs, .tg, .c, .dot, .ind, .tip,
+.cb, .cw { display: none !important; }
 
 /* nothing animates, nothing stays hidden mid-animation */
 *, *::before, *::after {
