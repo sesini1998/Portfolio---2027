@@ -14,6 +14,8 @@ const BOARDS = {
 };
 const PAGE_OF = Object.fromEntries(Object.entries(BOARDS).map(([b, c]) => [b + '.dc.html', c.page]));
 
+const CV = 'cv/navodya-fernando-cv.pdf';   // supplied by Navodya, gitignored
+
 const root = path.resolve(import.meta.dirname, '..');
 const boardDir = path.join(root, 'reference/boards');
 const srcDir = path.join(root, 'src');
@@ -84,8 +86,19 @@ function chatData(parts) {
   for (const [name, d] of Object.entries(PROBES.Skills(instance('Skills', parts.Skills.logic)).map)) {
     skills[name] = d.items.map((p) => p.n);
   }
+  const about = parts.About.template;
+  const deg = about.match(/<h3[^>]*>([^<]*B\.Sc\.[^<]*)<\/h3><p[^>]*>([^<]+)<br>([^<]+)<\/p>/);
+  if (!deg) throw new Error('About board no longer carries the degree card');
+  const certs = [...about.slice(about.indexOf('Certifications<'))
+    .matchAll(/<strong[^>]*>([^<]+)<\/strong><br><span[^>]*>([^<]+)<\/span>/g)]
+    .map((m) => m[1] + ' (' + m[2] + ')');
+  if (!certs.length) throw new Error('About board no longer lists certifications');
+
   return {
     intro: pick('Main', /(Software Engineer with [^<]+)/, 'its opening paragraph'),
+    education: { degree: deg[1], school: deg[2], result: deg[3] },
+    certs,
+    location: pick('Contact', /<span>Location<\/span><br><span[^>]*>([^<]+)</, 'a location'),
     projects,
     roles,
     skills,
@@ -237,6 +250,11 @@ function rewrite(html, cfg) {
         console.warn('  missing asset src/assets/' + id + '.jpg — read_asset it from the artifact');
       }
       return 'assets/' + id + '.jpg';
+    })
+    // the board points its Download CV buttons at the old live site
+    .replace(/href="https:\/\/www\.navodya\.live\/?"(\s*>Download CV)/g, (all, tail) => {
+      if (!fs.existsSync(path.join(srcDir, CV))) console.warn('  missing src/' + CV + ' — see src/cv/README.md');
+      return 'href="' + CV + '" download' + tail;
     })
     .replace(/href="([A-Za-z]+\.dc\.html)"/g, (all, b) => {
       if (!PAGE_OF[b]) throw new Error(cfg.page + ': link to un-ported board ' + b);

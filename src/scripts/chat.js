@@ -57,6 +57,35 @@
     return null;
   }
 
+  // every project, with the skills the skills map says it used
+  var TOOLS = {};
+  Object.keys(F.skills).forEach(function (name) {
+    F.skills[name].forEach(function (project) {
+      (TOOLS[project] = TOOLS[project] || []).push(name);
+    });
+  });
+
+  // the companies behind the work, from the projects and the role labels
+  var FIRMS = [];
+  F.projects.forEach(function (p) { if (p.c && FIRMS.indexOf(p.c) < 0) FIRMS.push(p.c); });
+  F.roles.forEach(function (r) {
+    var firm = r.split(', ')[1];
+    if (firm && FIRMS.indexOf(firm) < 0) FIRMS.push(firm);
+  });
+
+  // role titles, the first field of each timeline label
+  var TITLES = [];
+  F.roles.forEach(function (r) {
+    var t = r.split(', ')[0];
+    if (TITLES.indexOf(t) < 0) TITLES.push(t);
+  });
+
+  function longest(list, q) {
+    var best = null;
+    list.forEach(function (x) { if (has(q, x) && (!best || x.length > best.length)) best = x; });
+    return best;
+  }
+
   var COUNT = ['no projects', 'one project', 'two projects', 'three projects', 'four projects',
     'five projects', 'six projects', 'seven projects'];
   function many(n) { return COUNT[n] || n + ' projects'; }
@@ -80,11 +109,42 @@
       };
     }
 
+    var firm = longest(FIRMS, q);
+    if (firm) {
+      var at = F.projects.filter(function (x) { return x.c === firm; });
+      var there = F.roles.filter(function (r) { return r.indexOf(firm) >= 0; });
+      if (at.length || there.length) {
+        return {
+          text: firm + '.\n'
+            + (there.length ? there.join('\n') + '\n' : '')
+            + (at.length ? 'Projects there: ' + at.map(function (x) { return x.n; }).join(', ') + '.' : ''),
+          href: PAGE.experience, label: 'The full timeline',
+        };
+      }
+    }
+
     var p = findProject(q);
     if (p) {
+      var built = TOOLS[p.n];
       return {
-        text: p.n + ' — ' + p.w + (p.c ? ', ' + p.c : '') + (p.d ? ', ' + p.d : '') + '.\n' + p.t,
+        text: p.n + ' — ' + p.w + (p.c ? ', ' + p.c : '') + (p.d ? ', ' + p.d : '') + '.\n' + p.t
+          + (built ? '\nBuilt with ' + built.join(', ') + '.' : ''),
         href: PAGE.projects, label: 'See it on the projects page',
+      };
+    }
+
+    var title = longest(TITLES, q);
+    if (title) {
+      return {
+        text: F.roles.filter(function (r) { return r.indexOf(title) === 0; }).join('\n'),
+        href: PAGE.experience, label: 'The full timeline',
+      };
+    }
+
+    if (/\b(now|currently|current|at the moment|these days|latest|today)\b/.test(q)) {
+      return {
+        text: 'Right now:\n' + F.roles.filter(function (r) { return /Present/.test(r); }).join('\n'),
+        href: PAGE.experience, label: 'The full timeline',
       };
     }
 
@@ -95,13 +155,26 @@
       };
     }
     if (/\b(cv|resume|résumé)\b/.test(q)) {
-      return { text: 'Her CV downloads from the button on the home page.', href: 'index.html', label: 'Home page' };
+      return { text: 'Her CV downloads from the button on the home page.', href: 'cv/navodya-fernando-cv.pdf', label: 'Download the CV' };
     }
-    if (/\b(stud|degree|universit|education|graduat|certificat|certified|course)/.test(q)) {
-      return { text: 'Her degree, her certifications and how she works are all on the About page.', href: PAGE.about, label: 'About page' };
+    if (/\b(certificat|certified|hackerrank|coursera)/.test(q)) {
+      return { text: F.certs.length + ' certifications:\n' + F.certs.join('\n'), href: PAGE.about, label: 'About page' };
+    }
+    if (/\b(stud|degree|universit|education|graduat|major|course|gpa|class)/.test(q)) {
+      return {
+        text: F.education.degree + '.\n' + F.education.school + '\n' + F.education.result,
+        href: PAGE.about, label: 'About page',
+      };
+    }
+    if (/\b(where (is|does) she|based|located|location|live|city|country|relocat|remote|visa)\b/.test(q)) {
+      return {
+        text: F.intro.split('. ').filter(function (x) { return /Based in/.test(x); }).join('. ')
+          + '. Her contact address is ' + F.location + '.',
+        href: PAGE.contact, label: 'Contact page',
+      };
     }
     if (/\b(experience|worked|work history|career|roles?|jobs?|employer|compan|where has she been|years)\b/.test(q)) {
-      return { text: 'Six roles across two countries:\n' + F.roles.join('\n'), href: PAGE.experience, label: 'The full timeline' };
+      return { text: F.roles.length + ' roles across two countries:\n' + F.roles.join('\n'), href: PAGE.experience, label: 'The full timeline' };
     }
     if (/\b(stack|tech|technolog|skills?|languages?|frameworks?|tools?|know)\b/.test(q)) {
       return {
@@ -123,8 +196,10 @@
 
     return {
       text: 'I do not have that one. I can answer from the portfolio itself: any of the '
-        + F.projects.length + ' projects, any of the ' + SKILLS.length
-        + ' skills and which projects used it, her six roles, or how to reach her.\nTry: what did she build with NestJS?',
+        + F.projects.length + ' projects and what it was built with, any of the ' + SKILLS.length
+        + ' skills and where she used it, her ' + F.roles.length + ' roles and the companies behind them, '
+        + 'her degree, her certifications, where she is based, and how to reach her.'
+        + '\nTry: what was DocuTrack built with?',
     };
   }
 
@@ -249,7 +324,8 @@
 
   function hints() {
     var row = el('div', 'cq');
-    ['What did she build with NestJS?', 'Where has she worked?', 'How do I reach her?'].forEach(function (t) {
+    ['What did she build with NestJS?', 'What is she doing now?', 'What was DocuTrack built with?',
+      'Where did she study?', 'Where is she based?', 'How do I reach her?'].forEach(function (t) {
       var b = el('button', 'cp', t);
       b.type = 'button';
       b.addEventListener('click', function () { row.remove(); ask(t); });

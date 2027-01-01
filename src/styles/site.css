@@ -97,6 +97,28 @@ footer .ht:last-of-type .tip { left: auto; right: 0; }
   background: var(--fill); color: #fff; font: inherit; font-weight: 500; cursor: pointer;
 }
 
+/* The footer's "Pause motion" switch: the page now honours
+   prefers-reduced-motion instead, so the manual control is off. */
+.sw { display: none !important; }
+
+/* The menu button chrome.js adds. It is a .rb, so it is the design's own round
+   button; only when it shows is ours to decide. */
+.mb { display: none; }
+
+@media (max-width: 860px) {
+  .mb { display: grid; }
+  /* the board sets display inline on the nav, so these have to outrank it */
+  .hd nav[aria-label="Sections"] { display: none !important; }
+  .hd.open nav[aria-label="Sections"] {
+    display: flex !important; flex-direction: column; flex-basis: 100%;
+    gap: 2px; padding: 4px 0 10px;
+  }
+  .hd.open nav[aria-label="Sections"] .nl { width: 100%; }
+
+  /* the portrait leads on a phone: it is the first thing worth seeing */
+  .root div:has(> .orb) { order: -1; }
+}
+
 @media (max-width: 600px) {
   /* a phone has no room for a panel beside the thumb */
   .cw { right: 12px; left: 12px; width: auto; bottom: 86px; }

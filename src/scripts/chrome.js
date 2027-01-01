@@ -38,6 +38,40 @@
     if (ev.key === 'nf-theme') paint(stored());
   });
 
+  // --- the small-screen menu --------------------------------------------------
+  // Five nav links do not fit a phone. The board has no menu button of its own
+  // (the 390px boards are a separate design), so the page adds one and the CSS
+  // in site.css decides when it shows.
+  var nav = root.querySelector('header nav[aria-label="Sections"]');
+  var head = root.querySelector('header');
+
+  if (nav && head) {
+    nav.id = 'nf-nav';
+    var menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'rb mb';
+    menu.setAttribute('aria-label', 'Menu');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-controls', 'nf-nav');
+    menu.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" '
+      + 'stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'
+      + '<path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    nav.parentNode.insertBefore(menu, nav);
+
+    var show = function (on) {
+      head.classList.toggle('open', on);
+      menu.setAttribute('aria-expanded', String(on));
+    };
+    menu.addEventListener('click', function () { show(!head.classList.contains('open')); });
+    nav.addEventListener('click', function () { show(false); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && head.classList.contains('open')) { show(false); menu.focus(); }
+    });
+    document.addEventListener('click', function (ev) {
+      if (head.classList.contains('open') && !head.contains(ev.target)) show(false);
+    });
+  }
+
   // --- header hide on scroll down --------------------------------------------
   var hd = root.querySelector('.hd');
   var dkb = root.querySelector('.dkb');

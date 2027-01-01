@@ -87,3 +87,57 @@ test('the widget loads clean on every page', async ({ page }) => {
     expect(errors, p).toEqual([]);
   }
 });
+
+test('asking what a project was built with lists its tools', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'what was DocuTrack built with?');
+  await expect(a).toContainText('NestJS');
+  await expect(a).toContainText('TypeScript');
+});
+
+test('asking about a company answers with its roles and projects', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'what did she do at Hayleys Advantis Limited?');
+  await expect(a).toContainText('Software Engineer');
+  await expect(a).toContainText('Jul 2024');
+});
+
+test('asking what she does now answers with the current roles only', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'what is she doing now?');
+  await expect(a).toContainText('Present');
+  await expect(a).not.toContainText('Square Software');
+});
+
+test('asking where she studied answers with the real degree', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'where did she study?');
+  await expect(a).toContainText('B.Sc. (Hons) in Computer Science');
+  await expect(a).toContainText('University of Ruhuna');
+});
+
+test('asking about certifications lists them', async ({ page }) => {
+  await open(page);
+  await expect(await ask(page, 'does she have any certifications?')).toContainText('HackerRank');
+});
+
+test('asking where she is based answers with the real places', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'where is she based?');
+  await expect(a).toContainText('Dubai');
+  await expect(a).toContainText('Horana');
+});
+
+test('asking for the CV links to the file the buttons download', async ({ page }) => {
+  await open(page);
+  await ask(page, 'can I see her CV?');
+  await expect(page.locator('.cl a.ck').last()).toHaveAttribute('href', 'cv/navodya-fernando-cv.pdf');
+});
+
+test('asking about a job title answers with that role', async ({ page }) => {
+  await open(page);
+  const a = await ask(page, 'has she been a product owner?');
+  await expect(a).toContainText('Product Owner');
+  await expect(a).not.toContainText('Trainee');
+});
+

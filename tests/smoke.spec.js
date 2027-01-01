@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { existsSync } from 'node:fs';
 import { fileUrl, trackErrors, PAGES } from './helpers.js';
+
+/** The CV both Download CV buttons point at. Supplied by Navodya, gitignored. */
+const CV = 'cv/navodya-fernando-cv.pdf';
 
 for (const page_ of PAGES) {
   test(`${page_} loads clean`, async ({ page }) => {
@@ -18,6 +22,11 @@ test('every internal link points at a page that exists', async ({ page }) => {
     const hrefs = await page.locator('a[href]').evaluateAll((as) => as
       .map((a) => a.getAttribute('href'))
       .filter((h) => h && !/^(https?:|mailto:|tel:|#)/.test(h)));
-    for (const h of new Set(hrefs)) expect(PAGES, `${p} links to ${h}`).toContain(h);
+    for (const h of new Set(hrefs)) expect(PAGES.concat(CV), `${p} links to ${h}`).toContain(h);
   }
+});
+
+test('the CV the Download CV buttons point at is in place', () => {
+  // not in the repository by design — see src/cv/README.md
+  expect(existsSync(`src/${CV}`), `src/${CV} is missing`).toBe(true);
 });
